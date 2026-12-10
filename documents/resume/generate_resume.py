@@ -89,10 +89,11 @@ def render(content):
     page.text(escape(content["name"]), NAME, gap=1.5)
     page.text(escape(content["headline"]), HEADLINE, gap=3)
     contacts = [link(content["email"], "mailto:" + content["email"]), escape(content["location"])]
-    contacts.extend(link(item["label"], item["url"]) for item in content["profiles"])
+    page.text(" &nbsp;|&nbsp; ".join(contacts), SMALL, gap=1.5)
+    profiles = [link(item["label"], item["url"]) for item in content["profiles"]]
     if content["portfolioUrl"]:
-        contacts.append(link("Portfolio", content["portfolioUrl"]))
-    page.text(" &nbsp;|&nbsp; ".join(contacts), SMALL, gap=3)
+        profiles.append(link("Portfolio", content["portfolioUrl"]))
+    page.text(" &nbsp;|&nbsp; ".join(profiles), SMALL, gap=3)
 
     page.section("Professional Summary")
     page.text(escape(content["summary"]))

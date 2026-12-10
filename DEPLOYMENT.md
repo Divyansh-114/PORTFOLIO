@@ -1,6 +1,8 @@
 # Deploy and maintain the portfolio
 
-The [GitHub repository](https://github.com/Divyansh-114/PORTFOLIO) uses `main` for production. The Vercel project is `divyansh-saini-portfolio` in Divyansh's Projects.
+The [GitHub repository](https://github.com/Divyansh-114/PORTFOLIO) uses `main`. The Vercel project is `divyansh-saini-portfolio` in Divyansh's Projects.
+
+[Production website](https://divyansh-saini-portfolio.vercel.app/) · [Vercel dashboard](https://vercel.com/divyansh-s-projects17/divyansh-saini-portfolio)
 
 ## Build settings
 
@@ -16,6 +18,12 @@ The [GitHub repository](https://github.com/Divyansh-114/PORTFOLIO) uses `main` f
 
 The build generates static HTML for the homepage, each project, the certifications page and the résumé page. Vercel serves these files with clean URLs and routes `/api/` to the functions in `api/`. The PDF and images are served from `public/`. [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) · [GitHub integration](https://vercel.com/docs/git/vercel-for-github)
 
+## Connect automatic deployments
+
+The first release was published with the Vercel CLI. To activate automatic deployments, open the [Vercel GitHub App installation](https://github.com/apps/vercel), select Divyansh's GitHub account, and grant access to `Divyansh-114/PORTFOLIO`. In Vercel, open **Settings → Git**, connect the repository, and set the production branch to `main`.
+
+Until the connection is active, publish a reviewed commit from the linked folder using `vercel deploy --prod --scope divyansh-s-projects17`.
+
 ## Publish an update
 
 1. In `D:\portfolio`, edit the site or regenerate the résumé as described in [PROJECT_SETUP.md](PROJECT_SETUP.md).
@@ -23,8 +31,6 @@ The build generates static HTML for the homepage, each project, the certificatio
 3. Stage the files you changed, commit with a short message and run `git push origin main`.
 4. Open the project's **Deployments** tab in Vercel. Confirm the new deployment shows your Git commit, reaches **Ready**, and is assigned to Production.
 5. Open the production site and test any changed pages or downloads.
-
-If Vercel asks for GitHub access, open the [Vercel GitHub App installation](https://github.com/apps/vercel) and grant it access to `Divyansh-114/PORTFOLIO`. In Vercel, check **Settings → Git** for the connected repository and **Settings → Environments → Production** for `main`.
 
 ## Environment variables
 

@@ -2,6 +2,8 @@
 
 Personal portfolio for Divyansh Saini, a Computer Science undergraduate specializing in Data Science at PSIT Kanpur. It presents seven project case studies, industrial data science experience, coding activity and academic achievements.
 
+[Live portfolio](https://divyansh-saini-portfolio.vercel.app/) · [Résumé preview and download](https://divyansh-saini-portfolio.vercel.app/resume)
+
 Divyansh's work focuses on computer vision, image classification and deploying machine learning applications. [GitHub](https://github.com/Divyansh-114) · [LinkedIn](https://www.linkedin.com/in/divyansh-saini-rocks/) · [LeetCode](https://leetcode.com/u/DSaini_AlgoX/)
 
 ![Portfolio homepage](docs/portfolio-preview.webp)

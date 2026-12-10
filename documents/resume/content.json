@@ -8,8 +8,8 @@
     { "label": "LinkedIn & credentials", "url": "https://www.linkedin.com/in/divyansh-saini-rocks/" },
     { "label": "LeetCode", "url": "https://leetcode.com/u/DSaini_AlgoX/" }
   ],
-  "portfolioUrl": "",
-  "summary": "Computer Science undergraduate specializing in Data Science. Built and deployed machine learning applications for image classification and predictive analytics. Industrial experience in procurement analysis and Power BI dashboards, with a foundation in data structures and algorithms.",
+  "portfolioUrl": "https://divyansh-saini-portfolio.vercel.app",
+  "summary": "Computer Science undergraduate specializing in Data Science. Built computer vision models for image classification and deployed a predictive analytics application. Industrial experience includes procurement analysis and Power BI dashboards, alongside practice in data structures and algorithms.",
   "education": [
     "Pranveer Singh Institute of Technology (PSIT), Kanpur | 2024-2028",
     "B.Tech, Computer Science and Engineering (Data Science) | CGPA 8.7/10",
