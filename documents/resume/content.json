@@ -1,0 +1,69 @@
+{
+  "name": "Divyansh Saini",
+  "headline": "Computer Science Undergraduate | Machine Learning & Computer Vision Enthusiast",
+  "email": "sainidivyansh75@gmail.com",
+  "location": "Kanpur, Uttar Pradesh, India",
+  "profiles": [
+    { "label": "GitHub", "url": "https://github.com/Divyansh-114" },
+    { "label": "LinkedIn & credentials", "url": "https://www.linkedin.com/in/divyansh-saini-rocks/" },
+    { "label": "LeetCode", "url": "https://leetcode.com/u/DSaini_AlgoX/" }
+  ],
+  "portfolioUrl": "",
+  "summary": "Computer Science undergraduate specializing in Data Science. Built and deployed machine learning applications for image classification and predictive analytics. Industrial experience in procurement analysis and Power BI dashboards, with a foundation in data structures and algorithms.",
+  "education": [
+    "Pranveer Singh Institute of Technology (PSIT), Kanpur | 2024-2028",
+    "B.Tech, Computer Science and Engineering (Data Science) | CGPA 8.7/10",
+    "Ryan International School, CBSE | Class XII (PCM) 93% | Class X 95%"
+  ],
+  "skills": [
+    { "label": "Programming", "items": "Python, C++, SQL, C, Java (foundational)" },
+    { "label": "Analytics & BI", "items": "Pandas, NumPy, Matplotlib, Seaborn, EDA, Statistical Analysis, Power BI" },
+    { "label": "Machine Learning", "items": "Scikit-learn, Random Forest, Feature Engineering, Cross-validation, Model Evaluation" },
+    { "label": "Deep Learning & Vision", "items": "TensorFlow, Keras, CNNs, Transfer Learning, Image Classification, Augmentation" },
+    { "label": "Development & Deployment", "items": "FastAPI, Flask, Streamlit, REST APIs, React, Git, GitHub, Render, Vercel" }
+  ],
+  "experience": {
+    "title": "Data Science Intern | DCM Shriram, Sugar Unit, Loni",
+    "dates": "June-July 2026",
+    "bullets": [
+      "Analyzed historical lubricant inventory, purchasing and consumption records to identify procurement cost optimization opportunities.",
+      "Built Power BI dashboards to visualize purchasing and usage patterns for operational planning.",
+      "Explored forecasting methods to estimate future material requirements and inform procurement decisions."
+    ]
+  },
+  "projects": [
+    {
+      "title": "AGRISENSE | Agricultural Advisory Platform",
+      "links": [],
+      "bullets": [
+        "Built a crop recommendation pipeline from seven soil and environmental inputs, comparing Random Forest, SVM, Naive Bayes and KNN.",
+        "Combined crop recommendations and TensorFlow leaf disease classification in a Flask and React advisory interface."
+      ]
+    },
+    {
+      "title": "Plant Disease Classification | Computer Vision",
+      "links": [
+        { "label": "Notebook", "url": "https://github.com/Divyansh-114/MACHINE_LEARNING_MODELS/blob/main/Plant_Diseases.ipynb" }
+      ],
+      "bullets": [
+        "Prepared PlantVillage leaf images at 224 x 224 pixels and applied data augmentation for training across 38 categories.",
+        "Used Keras and CNN-based transfer learning for multiclass classification, model evaluation and image inference."
+      ]
+    },
+    {
+      "title": "PRICE-PILOT | Used Car Price Prediction",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/Divyansh-114/PRICE-PILOT" }
+      ],
+      "bullets": [
+        "Built a scikit-learn Random Forest regression and feature preprocessing pipeline to estimate used car prices.",
+        "Served predictions through a FastAPI REST API and React interface, with deployments on Render and Vercel."
+      ]
+    }
+  ],
+  "achievements": [
+    "Top 10, Hack2skill Hackathon (Lucknow).",
+    "College Tech Expo Grand Finalist with AGRISENSE. Also placed in the Top 50 of the college-level Smart India Hackathon 2026 selection.",
+    "Solved 500+ data structures and algorithms problems."
+  ]
+}

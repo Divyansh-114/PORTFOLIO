@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.git/
+.env*
+.private/
+documents/private/
+tmp/
+.cache/
+.prerender-*/
+.venv*/
+**/__pycache__/
+**/*.log
+**/*.tmp
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.p12

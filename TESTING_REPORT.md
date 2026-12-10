@@ -1,0 +1,47 @@
+# Portfolio testing report
+
+Tested locally on 10 December 2026. The production preview used the generated Vite build and Chrome 158.
+
+## TypeScript, lint and production build
+
+- `npm run typecheck` passed.
+- `npm run lint` passed without errors or warnings.
+- `npm run build` passed and generated 12 HTML pages, including seven project case studies and the custom 404. TypeScript runs again as part of the build.
+
+## Browser routes and responsiveness
+
+Verified 360, 390, 768, 1024, 1440 and 1920 CSS pixels with no horizontal overflow on the homepage. Checked the desktop and mobile header, homepage section links, project filters, direct project loads, browser history, certification fallback, and light theme persistence. All 11 public pages returned HTTP 200 in the local production preview. An unknown page returned the portfolio's 404 with HTTP 404.
+
+For the résumé release, Chrome downloaded the expected PDF from the hero and Ctrl+K command palette. The résumé page exposed the same file in its embedded preview, download and open-in-new-tab controls. The PDF verifier checked one A4 page, selectable text in section order, and the expected hyperlink targets.
+
+## Automated accessibility
+
+Axe reported zero violations across the WCAG 2.0, 2.1 and 2.2 A/AA rules used in the check. Tested views included both homepage themes, mobile home, the command palette, project list, a case study, résumé, certifications, and activity charts with fixture data. Keyboard checks passed for the skip link, Ctrl+K, project selection with Enter, Escape and focus return, and mobile section navigation. No unexpected JavaScript exceptions or console warnings appeared in the interaction checks. The design respects the system reduced-motion preference.
+
+## Lighthouse
+
+Measured on the homepage from the local production preview using Lighthouse's mobile simulation and desktop settings.
+
+| Profile | Performance | Accessibility | Best practices | SEO | LCP | Total blocking time | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 79 | 100 | 100 | 100 | 0.9 s | 930 ms | 0.009 |
+| Desktop | 94 | 100 | 100 | 100 | 0.3 s | 200 ms | 0.001 |
+
+The simulated mobile performance score remained below the target of 90. Total blocking time was the limiting metric. The final build defers chart and validation code and uses browser rendering containment for offscreen sections.
+
+## Serverless handlers
+
+- GitHub REST returned HTTP 200 with real public profile and repository data and the expected cache headers. The contribution calendar path passed against a simulated GraphQL response. Real GraphQL verification requires a GitHub token.
+- LeetCode fallback and validated-provider response paths passed. Chart rendering used fixture data. Live counts require a permitted provider.
+- Contact endpoint checks covered the unavailable state, origin and content-type checks, invalid input, the honeypot, rate limiting, provider errors, and a confirmed provider response. Contact form browser checks used simulated responses. Live email delivery requires Resend and Upstash Redis settings.
+
+## Link and asset checks
+
+- The supplied GitHub profile and project repository links resolved, including the plant disease notebook and the additional repository cards.
+- PRICE-PILOT's supplied Vercel URL returned HTTP 404 with `DEPLOYMENT_NOT_FOUND`. Its URL stays in project data, and the case study displays the demo as currently unavailable.
+- LinkedIn and LeetCode restricted direct automated verification. The site uses the exact profile URLs supplied in the brief.
+- The favicon, sharing image, résumé and robots.txt returned HTTP 200. The personal photograph and evidence files are pending owner upload.
+
+## Deployment verification
+
+The local production preview verified the generated pages, API paths, and custom 404. A test-origin build verified the 11 sitemap entries, robots.txt sitemap reference, project canonical URL and JSON-LD, and absolute social-image metadata. External email delivery and authenticated coding statistics require their own service settings.
