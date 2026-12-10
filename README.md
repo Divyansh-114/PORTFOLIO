@@ -18,6 +18,18 @@ Divyansh's work focuses on computer vision, image classification and deploying m
 
 The frontend uses React, TypeScript, Vite, Tailwind CSS, and React Router. Vercel Functions serve the activity and contact endpoints. The résumé is generated with Python and ReportLab.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Data[Typed portfolio data] --> Views[React routes and components]
+    Views --> Static[Prerendered Vite pages]
+    Browser[Browser] --> Static
+    Browser --> Functions[Vercel API handlers]
+    Functions --> Activity[GitHub and optional LeetCode provider]
+    Functions --> Contact[Optional email and rate-limit services]
+```
+
 ## Run locally
 
 Use Node.js 22.12 through 25. Vercel builds with Node.js 24.
