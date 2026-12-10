@@ -31,6 +31,8 @@ The simulated mobile performance score remained below the target of 90. Total bl
 
 ## Serverless handlers
 
+The first Vercel deploy exposed a Node.js import error that Vite's local preview had resolved at build time. The serverless imports now match the emitted JavaScript filenames. A separate Node ESM smoke test executed all three compiled entry points before redeployment.
+
 - GitHub REST returned HTTP 200 with real public profile and repository data and the expected cache headers. The contribution calendar path passed against a simulated GraphQL response. Real GraphQL verification requires a GitHub token.
 - LeetCode fallback and validated-provider response paths passed. Chart rendering used fixture data. Live counts require a permitted provider.
 - Contact endpoint checks covered the unavailable state, origin and content-type checks, invalid input, the honeypot, rate limiting, provider errors, and a confirmed provider response. Contact form browser checks used simulated responses. Live email delivery requires Resend and Upstash Redis settings.

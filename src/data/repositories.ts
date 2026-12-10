@@ -1,4 +1,4 @@
-import { profile } from './profile.ts'
+import { profile } from './profile.js'
 
 export const repositories = [
   { name: 'MACHINE_LEARNING_MODELS', title: 'Machine Learning Models Collection', url: profile.github + '/MACHINE_LEARNING_MODELS', description: 'Machine learning experiments, implementations and model development notebooks.' },

@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto'
-import { profile } from '../src/data/profile.ts'
-import { contactSchema } from '../src/lib/contact-schema.ts'
-import { allow, json, readJson, upstream, type Handler } from '../server/http.ts'
+import { profile } from '../src/data/profile.js'
+import { contactSchema } from '../src/lib/contact-schema.js'
+import { allow, json, readJson, upstream, type Handler } from '../server/http.js'
 
 const windowSeconds = 60 * 60
 const limitScript = [

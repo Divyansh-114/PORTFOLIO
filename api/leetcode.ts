@@ -1,6 +1,6 @@
-import { profile } from '../src/data/profile.ts'
-import { leetcodeSchema, type LeetCodeActivity } from '../src/lib/activity-schema.ts'
-import { allow, json, upstream, type Handler } from '../server/http.ts'
+import { profile } from '../src/data/profile.js'
+import { leetcodeSchema, type LeetCodeActivity } from '../src/lib/activity-schema.js'
+import { allow, json, upstream, type Handler } from '../server/http.js'
 
 let pending: Promise<LeetCodeActivity> | undefined
 let cached: { data: LeetCodeActivity; until: number } | undefined

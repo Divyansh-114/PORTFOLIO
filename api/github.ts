@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import { profile } from '../src/data/profile.ts'
-import { repositories } from '../src/data/repositories.ts'
-import { githubSchema, type GitHubActivity } from '../src/lib/activity-schema.ts'
-import { allow, json, upstream, type Handler } from '../server/http.ts'
+import { profile } from '../src/data/profile.js'
+import { repositories } from '../src/data/repositories.js'
+import { githubSchema, type GitHubActivity } from '../src/lib/activity-schema.js'
+import { allow, json, upstream, type Handler } from '../server/http.js'
 
 const username = profile.githubUsername
 const api = 'https://api.github.com'
