@@ -46,14 +46,15 @@ export function ProjectArt({ project, eager = false }: { project: Project; eager
 }
 
 export function ProjectLinks({ project, caseStudy = false }: { project: Project; caseStudy?: boolean }) {
+  const demoUrl = project.liveDemoAvailable === false ? undefined : externalUrl(project.liveDemoUrl)
   const links = [
     { label: 'Repository', url: externalUrl(project.githubUrl, 'github.com'), Icon: Github },
     { label: 'Notebook', url: externalUrl(project.notebookUrl), Icon: BookOpen },
-    { label: 'Live demo', url: project.liveDemoAvailable === false ? undefined : externalUrl(project.liveDemoUrl), Icon: ArrowUpRight },
     { label: 'Watch demo', url: externalUrl(project.videoDemoUrl), Icon: Play },
     { label: 'Documentation', url: externalUrl(project.documentationUrl), Icon: FileText },
   ]
   return <div className="project-links">
+    {demoUrl && <ExternalLink className="button primary live-demo-link" href={demoUrl} aria-label={'Live Demo for ' + project.title}>Live Demo <ArrowUpRight size={16} aria-hidden="true" /></ExternalLink>}
     {caseStudy && <Link className="case-link" to={'/projects/' + project.slug}>Case study <ArrowUpRight size={15} /></Link>}
     {links.map(({ label, url, Icon }) => url && <ExternalLink key={label} href={url} aria-label={label + ' for ' + project.title}><Icon size={15} />{label}</ExternalLink>)}
   </div>

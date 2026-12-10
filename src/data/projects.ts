@@ -6,6 +6,13 @@ export interface ProjectImage {
   src: string
   alt: string
   caption?: string
+  width?: number
+  height?: number
+}
+
+interface ArchitectureNode {
+  title: string
+  detail: string
 }
 
 export interface Project {
@@ -31,6 +38,10 @@ export interface Project {
   evaluationFigures: ProjectImage[]
   inferenceExamples: (ProjectImage & { prediction: string; confidence?: string })[]
   architectureFigure?: ProjectImage
+  architecture?: {
+    flow: ArchitectureNode[]
+    services: ArchitectureNode[]
+  }
   featured: boolean
   status: string
   artwork: 'vision' | 'field' | 'signal' | 'language' | 'regression' | 'binary' | 'network'
@@ -93,21 +104,54 @@ export const projects: Project[] = [
     id: 'price-pilot', slug: 'price-pilot',
     title: 'PRICE-PILOT', category: 'Predictive Analytics',
     filters: ['Machine Learning', 'Data Analytics'],
-    description: 'An end-to-end machine learning application that estimates used car prices from vehicle characteristics.',
-    detailedDescription: 'PRICE-PILOT connects a Random Forest regression model to a FastAPI service and a responsive React application. The project takes a price estimation workflow from historical data to a web interface.',
-    technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'Random Forest', 'FastAPI', 'React', 'Vite', 'Render', 'Vercel'],
-    highlights: ['Random Forest regression', 'FastAPI serving'],
+    description: 'A live used-car valuation workspace with explainable price predictions and buying tools.',
+    detailedDescription: 'PRICE-PILOT uses the original Random Forest model to estimate used-car prices in Indian rupees. The live guest demo includes SHAP explanations, downloadable valuation reports, vehicle comparisons, recommendations, historical market analytics, and financial calculators.',
+    technologies: ['React', 'FastAPI', 'Scikit-learn', 'SHAP', 'Supabase', 'PostgreSQL', 'Vercel', 'GitHub Actions'],
+    highlights: ['Live guest demo', 'SHAP explanations'],
     githubUrl: profile.github + '/PRICE-PILOT',
-    liveDemoUrl: 'https://price-pilot-chi.vercel.app/',
-    liveDemoAvailable: false, // TODO: Enable after restoring or replacing the deployment
-    featured: true, status: 'Full-stack application', artwork: 'signal',
-    workflow: ['Vehicle characteristics', 'Feature preprocessing', 'Random Forest regressor', 'Price estimate'],
+    liveDemoUrl: 'https://price-pilot-2.vercel.app/',
+    documentationUrl: profile.github + '/PRICE-PILOT/blob/main/docs/DEPLOYMENT.md',
+    featured: true, status: 'Live · Guest mode', artwork: 'signal',
+    workflow: ['Vehicle details', 'Original feature preprocessing', 'Random Forest valuation', 'SHAP explanation'],
+    architecture: {
+      flow: [
+        { title: 'React on Vercel', detail: 'Guests enter vehicle details and explore valuations, reports, and buying tools.' },
+        { title: 'FastAPI on Vercel', detail: 'Same-origin Python Functions validate requests, serve the tools, and generate PDFs.' },
+        { title: 'Scikit-learn and SHAP', detail: 'The original Random Forest estimates prices. Tree SHAP explains individual estimates.' },
+      ],
+      services: [
+        { title: 'GitHub Actions', detail: 'Build, API, and browser smoke tests verify the deployment.' },
+        { title: 'Supabase PostgreSQL', detail: 'Database schema is in place. Production authentication and saved history are under development.' },
+      ],
+    },
+    screenshots: [
+      {
+        src: '/images/projects/price-pilot/dashboard.jpg',
+        alt: 'Live PRICE-PILOT guest dashboard with quick valuation fields and a historical market chart',
+        caption: 'Guest dashboard with the valuation form and historical market snapshot.',
+        width: 1440,
+        height: 1000,
+      },
+      {
+        src: '/images/projects/price-pilot/valuation-shap.jpg',
+        alt: 'Live Creta valuation of ₹9,30,180 with Tree SHAP contributions and a Download PDF button',
+        caption: 'Sample Creta valuation with Tree SHAP contributions and PDF export.',
+        width: 1440,
+        height: 1000,
+      },
+      {
+        src: '/images/projects/price-pilot/market-analytics.jpg',
+        alt: 'Live market insights with historical CarDekho vehicle counts, filters, and price and fuel charts',
+        caption: 'Market insights from the historical CarDekho dataset.',
+        width: 1440,
+        height: 1000,
+      },
+    ],
     sections: [
-      { title: 'Problem & objective', text: 'Prices for used vehicles vary with their characteristics and the historical market. The application aims to estimate a price from vehicle inputs in a repeatable way.' },
-      { title: 'Dataset & features', text: 'Historical used-car records supply vehicle characteristics as inputs and price as the regression target. Preprocessing prepares the vehicle attributes for the features used by the model.' },
-      { title: 'Model development', text: 'The Random Forest regressor combines the predictions of multiple decision trees. A held-out evaluation can use R² alongside price-unit error measures such as MAE to assess practical usefulness.' },
-      { title: 'Serving & deployment', text: 'The React and Vite frontend sends vehicle details to a FastAPI prediction endpoint over REST. The deployment used Vercel for the frontend and Render for the Python service.' },
-      { title: 'Development challenges & next steps', text: 'The API inputs need to stay aligned with the training pipeline. Monitoring errors by vehicle segment and retraining on newer data would help assess changing market conditions.' },
+      { title: 'Price prediction', text: 'Vehicle details such as model, age, distance, fuel type, and transmission go through the original preprocessing pipeline before the scikit-learn Random Forest estimates a selling price. The app uses historical CarDekho used-car records.' },
+      { title: 'Explanations & valuation reports', text: 'Tree SHAP shows how individual features shift the estimate from the model baseline. The report displays the valuation, specifications, and explanation, and is available as a PDF.' },
+      { title: 'Comparison & buying tools', text: 'Compare vehicles side by side, find recommendations by budget and preferences, and explore historical prices and fuel distributions. The financial calculators estimate loan payments and total ownership cost.' },
+      { title: 'Availability & next steps', text: 'Guest mode is available on the public demo. Production authentication and persistent account storage on Supabase PostgreSQL are under development. Depreciation forecasting, damage detection, calibrated prediction intervals, and the AI buying assistant are also under development.' },
     ],
   },
   {

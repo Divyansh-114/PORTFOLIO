@@ -6,9 +6,14 @@ import { ExternalLink, Tags } from '../components/Common'
 import ProjectCard, { ProjectArt, ProjectLinks } from '../components/ProjectCard'
 import NotFound from './NotFound'
 
-function Figure({ image }: { image: ProjectImage }) {
+function Figure({ image, fullSize = false }: { image: ProjectImage; fullSize?: boolean }) {
   const src = localAsset(image.src)
-  return src ? <figure className="case-figure"><img src={src} alt={image.alt} loading="lazy" />{image.caption && <figcaption>{image.caption}</figcaption>}</figure> : null
+  if (!src) return null
+  const thumbnail = <img src={src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+  return <figure className="case-figure">
+    {fullSize ? <a href={src} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size screenshot of ' + image.alt}>{thumbnail}</a> : thumbnail}
+    {image.caption && <figcaption>{image.caption}</figcaption>}
+  </figure>
 }
 
 export default function ProjectDetail() {
@@ -22,7 +27,7 @@ export default function ProjectDetail() {
   const related = projects.filter(item => item.id !== project.id && item.filters.some(category => project.filters.includes(category))).slice(0, 2)
   const contents = [
     { id: 'overview', title: 'Overview' },
-    { id: 'architecture', title: 'Technical workflow' },
+    { id: 'architecture', title: project.architecture ? 'System architecture' : 'Technical workflow' },
     ...project.sections.map((section, index) => ({ id: 'method-' + index, title: section.title })),
     ...(hasEvaluation ? [{ id: 'results', title: 'Verified results' }] : []),
     ...(media.length ? [{ id: 'gallery', title: 'Screenshots' }] : []),
@@ -31,14 +36,25 @@ export default function ProjectDetail() {
   return <div className="shell subpage detail-page">
     <Link to="/projects" className="back-link"><ArrowLeft size={16} /> All projects</Link>
     <header className="detail-hero surface">
-      <div className="detail-hero-copy"><p className="eyebrow"><span />{project.category}</p><h1>{project.title}</h1><p>{project.description}</p><p className="category">{project.status}</p><ProjectLinks project={project} />{project.liveDemoAvailable === false && <p className="demo-status">Live demo currently unavailable.</p>}</div>
+      <div className="detail-hero-copy"><p className="eyebrow"><span />{project.category}</p><h1>{project.title}</h1><p>{project.description}</p><p className="category">{project.status}</p><ProjectLinks project={project} /></div>
       <ProjectArt project={project} eager />
     </header>
     <div className="case-layout">
       <aside className="case-aside"><nav aria-label="Case study contents"><h2>On this page</h2><ul>{contents.map(item => <li key={item.id}><a href={'#' + item.id}>{item.title}</a></li>)}</ul></nav></aside>
       <article className="case-content">
         <section id="overview"><h2>Overview</h2><p>{project.detailedDescription}</p><Tags items={project.technologies} /></section>
-        <section id="architecture"><h2>Technical workflow</h2><ol className="workflow">{project.workflow.map((step, index) => <li key={step}><span>{step}</span>{index < project.workflow.length - 1 && <ArrowRight size={16} aria-hidden="true" />}</li>)}</ol>
+        <section id="architecture"><h2>{project.architecture ? 'System architecture' : 'Technical workflow'}</h2>
+          {project.architecture ? <figure className="architecture-diagram" aria-label={project.title + ' system architecture'}>
+            <ol className="architecture-flow">
+              {project.architecture.flow.map((node, index, nodes) => <li key={node.title}>
+                <div className="architecture-node"><h3>{node.title}</h3><p>{node.detail}</p></div>
+                {index < nodes.length - 1 && <ArrowRight size={16} aria-hidden="true" />}
+              </li>)}
+            </ol>
+            <ul className="architecture-services">
+              {project.architecture.services.map(node => <li className="architecture-node" key={node.title}><h3>{node.title}</h3><p>{node.detail}</p></li>)}
+            </ul>
+          </figure> : <ol className="workflow">{project.workflow.map((step, index) => <li key={step}><span>{step}</span>{index < project.workflow.length - 1 && <ArrowRight size={16} aria-hidden="true" />}</li>)}</ol>}
           {project.architectureFigure && <Figure image={project.architectureFigure} />}
         </section>
         {project.sections.map((section, index) => <section key={section.title} id={'method-' + index}><h2>{section.title}</h2><p>{section.text}</p></section>)}
@@ -47,7 +63,7 @@ export default function ProjectDetail() {
           <div className="case-gallery">{figures.map(image => <Figure key={image.src} image={image} />)}</div>
           {examples.length > 0 && <><h3>Inference examples</h3><div className="case-gallery">{examples.map(image => <div key={image.src}><Figure image={image} /><p>{image.prediction}{image.confidence && ' · ' + image.confidence + ' confidence'}</p></div>)}</div></>}
         </section>}
-        {media.length > 0 && <section id="gallery"><h2>Screenshots</h2><div className="case-gallery">{media.map(image => <Figure key={image.src} image={image} />)}</div></section>}
+        {media.length > 0 && <section id="gallery"><h2>Screenshots</h2><div className="case-gallery">{media.map(image => <Figure key={image.src} image={image} fullSize />)}</div></section>}
         {project.achievements.length > 0 && <section id="recognition"><h2>Recognition</h2><ul className="bullet-list">{project.achievements.map(achievement => <li key={achievement}>{achievement}</li>)}</ul></section>}
       </article>
     </div>

@@ -18,8 +18,8 @@
 .project-card .tags { margin-bottom: 17px; }
 .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; }
 .project-card .project-links { margin-top: auto; border-top: 1px solid var(--quiet-border); padding-top: 12px; }
-.project-links a { display: inline-flex; gap: 5px; align-items: center; min-height: 30px; color: var(--muted); font-size: .76rem; font-weight: 640; }
-.project-links a:hover, .project-links .case-link { color: var(--accent); }
+.project-links a:not(.live-demo-link) { display: inline-flex; gap: 5px; align-items: center; min-height: 30px; color: var(--muted); font-size: .76rem; font-weight: 640; }
+.project-links a:not(.live-demo-link):hover, .project-links a.case-link:not(.live-demo-link) { color: var(--accent); }
 .project-links .case-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .activity-grid { display: grid; grid-template-columns: 1.18fr 1fr; gap: 14px; align-items: stretch; }
@@ -151,7 +151,6 @@
 .detail-hero-copy p:not(.eyebrow, .category) { max-width: 440px; margin-top: 14px; }
 .detail-hero .category { margin-top: 14px; }
 .detail-hero .project-links { margin-top: 12px; }
-.detail-hero-copy .demo-status { color: var(--muted); font-size: .79rem; }
 .detail-hero .project-art { border-bottom: 0; border-left: 1px solid var(--border); aspect-ratio: auto; min-height: 260px; }
 .case-layout { display: grid; grid-template-columns: minmax(150px, .27fr) minmax(0, 1fr); gap: clamp(19px, 5vw, 65px); margin-top: 39px; }
 .case-aside nav { position: sticky; top: 110px; border-left: 1px solid var(--border); padding-left: 15px; }
@@ -165,12 +164,27 @@
 .workflow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .workflow li { display: flex; align-items: center; gap: 8px; color: var(--accent); }
 .workflow span { border-radius: 8px; border: 1px solid var(--border); padding: 7px 9px; background: var(--surface); font: .7rem/1.4 var(--mono); color: var(--body); }
+.architecture-diagram { display: grid; gap: 12px; margin-top: 14px; }
+.architecture-flow { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 8px; }
+.architecture-flow li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.architecture-flow svg { flex: none; color: var(--accent); }
+.architecture-node { flex: 1; align-self: stretch; min-width: 0; border: 1px solid var(--border); border-radius: 9px; padding: 12px; background: var(--surface); }
+.architecture-node h3 { margin: 0; color: var(--text); font-size: .95rem; }
+.case-content .architecture-node p { margin-top: 6px; font-size: .8rem; line-height: 1.55; }
+.architecture-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.architecture-services .architecture-node { background: var(--secondary-bg); }
+@media (max-width: 620px) {
+  .architecture-flow, .architecture-services { grid-template-columns: 1fr; }
+  .architecture-flow li { flex-direction: column; }
+  .architecture-flow svg { transform: rotate(90deg); }
+}
 .case-metrics { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
 .case-metrics > div { border: 1px solid var(--border); padding: 12px; border-radius: 8px; }
 .case-metrics dt { color: var(--muted); font-size: .81rem; }
 .case-metrics dd { color: var(--accent); font-family: var(--mono); }
 .case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .case-figure { margin-top: 13px; }
+.case-figure > a { display: block; border-radius: 9px; }
 .case-figure img { width: 100%; height: auto; border-radius: 9px; }
 .case-figure figcaption { color: var(--muted); font-size: .8rem; margin-top: 5px; }
 .related-projects { margin-top: 46px; }

@@ -40,10 +40,16 @@ The first Vercel deploy exposed a Node.js import error that Vite's local preview
 ## Link and asset checks
 
 - The supplied GitHub profile and project repository links resolved, including the plant disease notebook and the additional repository cards.
-- PRICE-PILOT's supplied Vercel URL returned HTTP 404 with `DEPLOYMENT_NOT_FOUND`. Its URL stays in project data, and the case study displays the demo as currently unavailable.
+- The original PRICE-PILOT deployment returned HTTP 404 at launch. The case study now uses the [current PRICE-PILOT guest demo](https://price-pilot-2.vercel.app/).
 - LinkedIn and LeetCode restricted direct automated verification. The site uses the exact profile URLs supplied in the brief.
 - The favicon, sharing image, résumé and robots.txt returned HTTP 200. The personal photograph and evidence files are pending owner upload.
 
 ## Deployment verification
 
 The local production preview verified the generated pages, API paths, and custom 404. A test-origin build verified the 11 sitemap entries, robots.txt sitemap reference, project canonical URL and JSON-LD, and absolute social-image metadata. External email delivery and authenticated coding statistics require their own service settings.
+
+## PRICE-PILOT case study update
+
+On 11 December 2026, the live guest deployment rendered the dashboard and historical market charts. The sample Creta valuation showed ₹9,30,180, individual Tree SHAP contributions, and an available PDF download. The case study uses screenshots captured directly from those public pages. Its architecture diagram identifies Vercel as the live serving platform and shows Supabase PostgreSQL account storage as under development.
+
+Lint, TypeScript, and the production build passed. Browser checks verified all seven project case-study routes, the Live Demo link from the homepage, project list, and case study, and all three full-size screenshots. The updated case study fit viewports of 390, 768, and 1440 CSS pixels. The public demo responded successfully, and the GitHub API confirmed that each linked repository or file was public and available.

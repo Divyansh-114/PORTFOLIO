@@ -29,13 +29,13 @@ Use a verified HTTPS GitHub repository URL for `githubUrl` and an HTTPS source n
 
 ## 5. Demo and documentation links
 
-Set `liveDemoUrl`, `videoDemoUrl`, or `documentationUrl` in the matching project entry. Blank strings keep links hidden. PRICE-PILOT’s URL is recorded in its entry. Clear `liveDemoAvailable: false` once the provided deployment is restored or you verify a replacement.
+Set `liveDemoUrl`, `videoDemoUrl`, or `documentationUrl` in the matching project entry. Blank strings keep links hidden. The PRICE-PILOT entry links to the live deployment at [price-pilot-2.vercel.app](https://price-pilot-2.vercel.app/).
 
 ## 6. Project screenshots and evaluation
 
-Place WebP or AVIF screenshots in `public/images/projects/<project-folder>/`. Set `thumbnail` to a local asset path and add `{ src, alt, caption }` entries to `screenshots`. If a thumbnail is blank, the card uses its abstract technical artwork.
+Place optimized screenshots in `public/images/projects/<project-folder>/`. Set `thumbnail` to a local asset path and add `{ src, alt, caption, width, height }` entries to `screenshots`. If a thumbnail is blank, the card uses its abstract technical artwork.
 
-Use `architectureFigure` for a verified architecture diagram, `evaluationFigures` for actual results plots, and `modelMetrics` with `{ label, value, sourceUrl }` for verified figures. Use `inferenceExamples` to pair a real input image with its prediction and optional confidence. Empty result collections keep those sections hidden.
+Use `architecture` for a responsive diagram or `architectureFigure` for a verified diagram asset. Use `evaluationFigures` for actual results plots and `modelMetrics` with `{ label, value, sourceUrl }` for verified figures. Use `inferenceExamples` to pair a real input image with its prediction and optional confidence. Empty result collections keep those sections hidden.
 
 ## 7. Certificates
 
@@ -78,6 +78,5 @@ The form advertises delivery only when all four required server settings are pre
 - Professional portrait and certificate or evidence files for the internship, Hack2skill, SIH internal selection, and College Tech Expo.
 - Verified LinkedIn credential details and optional credential previews.
 - Project screenshots and newly available repository, notebook, documentation, demo or video URLs.
-- Restored PRICE-PILOT deployment or a verified replacement link.
 - Verified model metrics, architecture diagrams, training and validation plots, confusion matrices and inference examples.
 - GitHub token for the contribution calendar, optional permitted LeetCode provider, and Resend and Redis settings for contact delivery.
