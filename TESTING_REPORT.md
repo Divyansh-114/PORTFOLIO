@@ -50,6 +50,8 @@ The local production preview verified the generated pages, API paths, and custom
 
 ## PRICE-PILOT case study update
 
-On 11 December 2026, the live guest deployment rendered the dashboard and historical market charts. The sample Creta valuation showed ₹9,30,180, individual Tree SHAP contributions, and an available PDF download. The case study uses screenshots captured directly from those public pages. Its architecture diagram identifies Vercel as the live serving platform and shows Supabase PostgreSQL account storage as under development.
+On 11 December 2026, the live guest deployment rendered the dashboard and historical market charts. The sample Creta valuation showed ₹9,30,180, individual Tree SHAP contributions, and an available PDF download. The case study uses screenshots captured directly from those public pages.
+
+After Supabase PostgreSQL went live, a production browser test created a test account, saved a Creta valuation, cleared the session, and signed in again. The saved vehicle and estimate were still visible. A separate check confirmed that the same valuation was available to guests. The case study diagram shows Vercel as the serving platform and Supabase PostgreSQL as the production database.
 
 Lint, TypeScript, and the production build passed. Browser checks verified all seven project case-study routes, the Live Demo link from the homepage, project list, and case study, and all three full-size screenshots. The updated case study fit viewports of 390, 768, and 1440 CSS pixels. The public demo responded successfully, and the GitHub API confirmed that each linked repository or file was public and available.

@@ -105,23 +105,23 @@ export const projects: Project[] = [
     title: 'PRICE-PILOT', category: 'Predictive Analytics',
     filters: ['Machine Learning', 'Data Analytics'],
     description: 'A live used-car valuation workspace with explainable price predictions and buying tools.',
-    detailedDescription: 'PRICE-PILOT uses the original Random Forest model to estimate used-car prices in Indian rupees. The live guest demo includes SHAP explanations, downloadable valuation reports, vehicle comparisons, recommendations, historical market analytics, and financial calculators.',
+    detailedDescription: 'PRICE-PILOT uses the original Random Forest model to estimate used-car prices in Indian rupees. Drivers can sign in to save vehicles and revisit their prediction history. Guest mode still includes price predictions, SHAP explanations, PDF reports, comparisons, recommendations, historical market analytics, and financial calculators.',
     technologies: ['React', 'FastAPI', 'Scikit-learn', 'SHAP', 'Supabase', 'PostgreSQL', 'Vercel', 'GitHub Actions'],
-    highlights: ['Live guest demo', 'SHAP explanations'],
+    highlights: ['Guest mode and accounts', 'SHAP explanations'],
     githubUrl: profile.github + '/PRICE-PILOT',
     liveDemoUrl: 'https://price-pilot-2.vercel.app/',
     documentationUrl: profile.github + '/PRICE-PILOT/blob/main/docs/DEPLOYMENT.md',
-    featured: true, status: 'Live · Guest mode', artwork: 'signal',
+    featured: true, status: 'Live · Guest mode and accounts', artwork: 'signal',
     workflow: ['Vehicle details', 'Original feature preprocessing', 'Random Forest valuation', 'SHAP explanation'],
     architecture: {
       flow: [
-        { title: 'React on Vercel', detail: 'Guests enter vehicle details and explore valuations, reports, and buying tools.' },
-        { title: 'FastAPI on Vercel', detail: 'Same-origin Python Functions validate requests, serve the tools, and generate PDFs.' },
+        { title: 'React on Vercel', detail: 'The workspace provides guest valuations and a signed-in vehicle history.' },
+        { title: 'FastAPI on Vercel', detail: 'Same-origin Python Functions handle account sessions, validate requests, and generate PDFs.' },
         { title: 'Scikit-learn and SHAP', detail: 'The original Random Forest estimates prices. Tree SHAP explains individual estimates.' },
       ],
       services: [
         { title: 'GitHub Actions', detail: 'Build, API, and browser smoke tests verify the deployment.' },
-        { title: 'Supabase PostgreSQL', detail: 'Database schema is in place. Production authentication and saved history are under development.' },
+        { title: 'Supabase PostgreSQL', detail: 'The production database stores accounts, saved vehicles, and prediction history.' },
       ],
     },
     screenshots: [
@@ -151,7 +151,7 @@ export const projects: Project[] = [
       { title: 'Price prediction', text: 'Vehicle details such as model, age, distance, fuel type, and transmission go through the original preprocessing pipeline before the scikit-learn Random Forest estimates a selling price. The app uses historical CarDekho used-car records.' },
       { title: 'Explanations & valuation reports', text: 'Tree SHAP shows how individual features shift the estimate from the model baseline. The report displays the valuation, specifications, and explanation, and is available as a PDF.' },
       { title: 'Comparison & buying tools', text: 'Compare vehicles side by side, find recommendations by budget and preferences, and explore historical prices and fuel distributions. The financial calculators estimate loan payments and total ownership cost.' },
-      { title: 'Availability & next steps', text: 'Guest mode is available on the public demo. Production authentication and persistent account storage on Supabase PostgreSQL are under development. Depreciation forecasting, damage detection, calibrated prediction intervals, and the AI buying assistant are also under development.' },
+      { title: 'Availability & next steps', text: 'The public deployment supports login, saved vehicles, and prediction history. You can still run a valuation as a guest without creating an account. Depreciation forecasting, damage detection, calibrated prediction intervals, and the AI buying assistant are under development.' },
     ],
   },
   {
