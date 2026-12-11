@@ -106,7 +106,7 @@ export const projects: Project[] = [
     filters: ['Machine Learning', 'Data Analytics'],
     description: 'A live used-car valuation workspace with explainable price predictions and buying tools.',
     detailedDescription: 'PRICE-PILOT uses the original Random Forest model to estimate used-car prices in Indian rupees. Drivers can sign in to save vehicles and revisit their prediction history. Guest mode still includes price predictions, SHAP explanations, PDF reports, comparisons, recommendations, historical market analytics, and financial calculators.',
-    technologies: ['React', 'FastAPI', 'Scikit-learn', 'SHAP', 'Supabase', 'PostgreSQL', 'Vercel', 'GitHub Actions'],
+    technologies: ['React', 'FastAPI', 'Scikit-learn', 'SHAP', 'Gemma 4', 'Supabase', 'PostgreSQL', 'Vercel', 'GitHub Actions'],
     highlights: ['Guest mode and accounts', 'SHAP explanations'],
     githubUrl: profile.github + '/PRICE-PILOT',
     liveDemoUrl: 'https://price-pilot-2.vercel.app/',
@@ -122,6 +122,7 @@ export const projects: Project[] = [
       services: [
         { title: 'GitHub Actions', detail: 'Build, API, and browser smoke tests verify the deployment.' },
         { title: 'Supabase PostgreSQL', detail: 'The production database stores accounts, saved vehicles, and prediction history.' },
+        { title: 'Gemma 4', detail: 'FastAPI calls the hosted model for signed-in chat and runs validated calculations in the application.' },
       ],
     },
     screenshots: [
@@ -151,7 +152,7 @@ export const projects: Project[] = [
       { title: 'Price prediction', text: 'Vehicle details such as model, age, distance, fuel type, and transmission go through the original preprocessing pipeline before the scikit-learn Random Forest estimates a selling price. The app uses historical CarDekho used-car records.' },
       { title: 'Explanations & valuation reports', text: 'Tree SHAP shows how individual features shift the estimate from the model baseline. The report displays the valuation, specifications, and explanation, and is available as a PDF.' },
       { title: 'Comparison & buying tools', text: 'Compare vehicles side by side, find recommendations by budget and preferences, and explore historical prices and fuel distributions. The financial calculators estimate loan payments and total ownership cost.' },
-      { title: 'Availability & next steps', text: 'The public deployment supports login, saved vehicles, and prediction history. You can still run a valuation as a guest without creating an account. Depreciation forecasting, damage detection, calibrated prediction intervals, and the AI buying assistant are under development.' },
+      { title: 'Availability & next steps', text: 'You can sign in to save vehicles and revisit your prediction history, or run a valuation as a guest without creating an account. The signed-in Gemma 4 buying assistant can run loan calculations. The depreciation scenario uses the original price model to estimate how age and mileage affect resale value. Time-aware resale forecasting, damage detection, and calibrated prediction intervals are under development.' },
     ],
   },
   {
