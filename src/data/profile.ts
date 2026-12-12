@@ -9,6 +9,7 @@ export const profile = {
   github: 'https://github.com/Divyansh-114',
   linkedIn: 'https://www.linkedin.com/in/divyansh-saini-rocks/',
   leetcode: 'https://leetcode.com/u/DSaini_AlgoX/',
+  geeksforGeeks: 'https://www.geeksforgeeks.org/profile/sainidivz45m',
   siteUrl: 'https://divyansh-saini-portfolio.vercel.app',
   photo: '', // TODO: Add /images/profile.webp after uploading the portrait
   resume: '/resume/Divyansh_Saini_Resume.pdf',

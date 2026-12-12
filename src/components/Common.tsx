@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
-import { ArrowUpRight, CodeXml, Github, Linkedin, Mail } from 'lucide-react'
+import { ArrowUpRight, BookOpen, CodeXml, Github, Linkedin, Mail } from 'lucide-react'
 import { profile } from '../data/profile'
 import { externalUrl } from '../lib/links'
 
@@ -7,6 +7,7 @@ export const socialLinks = [
   { label: 'GitHub', href: profile.github, Icon: Github },
   { label: 'LinkedIn', href: profile.linkedIn, Icon: Linkedin },
   { label: 'LeetCode', href: profile.leetcode, Icon: CodeXml },
+  { label: 'GeeksforGeeks', href: profile.geeksforGeeks, Icon: BookOpen },
   { label: 'Email', href: 'mailto:' + profile.email, Icon: Mail },
 ]
 
