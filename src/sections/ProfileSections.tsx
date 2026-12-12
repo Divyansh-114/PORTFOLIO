@@ -9,7 +9,8 @@ import { certifications } from '../data/certifications'
 import { exploring, skills } from '../data/skills'
 import { localAsset } from '../lib/links'
 import { useReducedMotion } from '../lib/useReducedMotion'
-import { ExternalButton, ExternalLink, SectionHeading, Tags } from '../components/Common'
+import { ExternalLink, SectionHeading, Tags } from '../components/Common'
+import { CertificateButton, CertificateCard, LinkedInCertificationsButton } from '../components/Certificates'
 
 const stats = [
   { value: profile.solved, label: 'DSA problems solved', Icon: CodeXml },
@@ -111,9 +112,11 @@ export function Achievements() {
     <SectionHeading label="Achievements" title="Milestones along the way." id="achievements-title" />
     <div className="achievement-grid">{achievements.map((achievement, index) => {
       const Icon = [Trophy, Award, Lightbulb, Binary][index % 4]
-      const certificate = localAsset(achievement.certificate)
       return <article key={achievement.id} className="surface achievement-card"><span className="tile-icon"><Icon size={19} /></span><p className="achievement-rank">{achievement.rank}</p><h3>{achievement.title}</h3><p className="category">{achievement.context}</p><p>{achievement.description}</p>
-        {certificate && <a href={certificate} className="inline-link" target="_blank" rel="noopener noreferrer">View evidence <ArrowUpRight size={15} /></a>}
+        {achievement.certificate && <div className="inline-actions">
+          <CertificateButton title={achievement.title} document={achievement.certificate} />
+          {achievement.verificationUrl && <ExternalLink className="inline-link" href={achievement.verificationUrl} aria-label={`Verify ${achievement.title}`}>Verify <ArrowUpRight size={15} /></ExternalLink>}
+        </div>}
         {achievement.url && <ExternalLink className="inline-link" href={achievement.url}>View profile <ArrowUpRight size={15} /></ExternalLink>}
       </article>
     })}</div>
@@ -124,14 +127,12 @@ export function CertificationsPreview() {
   const featured = certifications.filter(certificate => certificate.featured)
   return <section className="page-section shell" id="certifications" aria-labelledby="certifications-title">
     <SectionHeading label="Credentials" title="Certifications." id="certifications-title" />
-    <div className="surface certificate-preview">
-      <span className="tile-icon"><Award size={23} /></span>
-      {featured.length ? <div><h3>Featured credentials</h3><ul>{featured.map(cert => <li key={cert.id}>{cert.title} · {cert.issuingOrganization}</li>)}</ul></div>
-        : <div><h3>Credentials on LinkedIn</h3><p>View my certifications and professional profile on LinkedIn.</p></div>}
-      <div className="inline-actions">
-        <ExternalButton href={profile.linkedIn}>LinkedIn profile</ExternalButton>
-        <Link to="/certifications" className="button secondary">Certifications <ArrowUpRight size={16} /></Link>
-      </div>
+    <div className="catalog-grid">
+      {featured.map(certificate => <CertificateCard key={certificate.id} certificate={certificate} />)}
+    </div>
+    <div className="inline-actions subpage-followup">
+      <Link to="/certifications" className="button secondary">All portfolio certifications <ArrowUpRight size={16} /></Link>
+      <LinkedInCertificationsButton />
     </div>
   </section>
 }

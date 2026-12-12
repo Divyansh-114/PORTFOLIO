@@ -19,7 +19,7 @@ export function getSeo(pathname: string) {
   const title = page ? page.title + ' | ' + profile.name : notFound ? 'Page not found | ' + profile.name : profile.title
   const description = page?.description || (notFound ? 'The requested page could not be found.' : profile.description)
   const canonical = siteOrigin && !notFound ? siteOrigin + path : ''
-  const person = { '@type': 'Person', name: profile.name, url: siteOrigin || undefined, email: 'mailto:' + profile.email, sameAs: [profile.github, profile.linkedIn, profile.leetcode, profile.geeksforGeeks], homeLocation: { '@type': 'Place', name: profile.location }, affiliation: { '@type': 'CollegeOrUniversity', name: 'Pranveer Singh Institute of Technology' } }
+  const person = { '@type': 'Person', name: profile.name, url: siteOrigin || undefined, email: 'mailto:' + profile.email, sameAs: [profile.github, profile.linkedIn, profile.leetcode, profile.geeksforGeeks, profile.hackerRank], homeLocation: { '@type': 'Place', name: profile.location }, affiliation: { '@type': 'CollegeOrUniversity', name: 'Pranveer Singh Institute of Technology' } }
   const structuredData = notFound ? null : project
     ? { '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: project.title, description, url: canonical || undefined, codeRepository: externalUrl(project.githubUrl), programmingLanguage: project.technologies.filter(name => ['Python', 'SQL', 'C++'].includes(name)), author: person }
     : { '@context': 'https://schema.org', ...person }

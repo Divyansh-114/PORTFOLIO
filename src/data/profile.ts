@@ -10,6 +10,7 @@ export const profile = {
   linkedIn: 'https://www.linkedin.com/in/divyansh-saini-rocks/',
   leetcode: 'https://leetcode.com/u/DSaini_AlgoX/',
   geeksforGeeks: 'https://www.geeksforgeeks.org/profile/sainidivz45m',
+  hackerRank: 'https://www.hackerrank.com/profile/2k24_csds1b_2460',
   siteUrl: 'https://divyansh-saini-portfolio.vercel.app',
   photo: '', // TODO: Add /images/profile.webp after uploading the portrait
   resume: '/resume/Divyansh_Saini_Resume.pdf',
