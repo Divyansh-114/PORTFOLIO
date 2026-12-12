@@ -51,13 +51,15 @@
       ]
     },
     {
-      "title": "PRICE-PILOT | Used Car Price Prediction",
+      "title": "PRICE-PILOT | Vehicle Valuation and Intelligence",
       "links": [
-        { "label": "GitHub", "url": "https://github.com/Divyansh-114/PRICE-PILOT" }
+        { "label": "GitHub", "url": "https://github.com/Divyansh-114/PRICE-PILOT" },
+        { "label": "Live demo", "url": "https://price-pilot-2.vercel.app/" }
       ],
       "bullets": [
-        "Built a scikit-learn Random Forest regression and feature preprocessing pipeline to estimate used car prices.",
-        "Served predictions through a FastAPI REST API and React interface, with deployments on Render and Vercel."
+        "Built and deployed a React and FastAPI valuation app with Random Forest, Tree SHAP and PDF reports on Vercel.",
+        "Compared 10 models on Google Colab. The research forest achieved R² 0.910 on 2,284 held-out listings.",
+        "Implemented Supabase account persistence, Gemma tool calling and automated API and browser tests."
       ]
     }
   ],
