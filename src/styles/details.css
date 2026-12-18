@@ -129,6 +129,10 @@
 .form-fields > div { min-width: 0; }
 .form-fields .wide { grid-column: 1 / -1; }
 .form-fields label { display: block; font-weight: 570; margin-bottom: 4px; font-size: .83rem; }
+.contact-alternative { align-self: start; }
+.contact-alternative .button { margin-top: 16px; }
+.contact-spinner { animation: contact-spin .8s linear infinite; }
+@keyframes contact-spin { to { transform: rotate(1turn); } }
 .form-fields :is(input, textarea) { min-width: 0; width: 100%; background: var(--secondary-bg); border: 1px solid var(--border); padding: 10px 11px; min-height: 44px; border-radius: 8px; font-size: .85rem; color: var(--text); }
 .form-fields :is(input, textarea)::placeholder { color: var(--muted); opacity: .86; }
 .form-fields textarea { resize: vertical; }

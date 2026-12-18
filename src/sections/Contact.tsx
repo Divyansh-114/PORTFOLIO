@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import { useForm } from 'react-hook-form'
 import type { Resolver } from 'react-hook-form'
-import { ArrowUpRight, Check, Copy, Mail, MapPin, Send } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, LoaderCircle, Mail, MapPin, Send } from 'lucide-react'
 import { profile } from '../data/profile'
 import type { ContactInput } from '../lib/contact-schema'
 import { SocialLinks } from '../components/Common'
@@ -18,13 +19,18 @@ const validate: Resolver<ContactInput> = async (...args) => {
   return zodResolver(contactSchema)(...args)
 }
 
+const sendSuccess = "Thank you for reaching out! Your message has been sent successfully. I'll get back to you soon."
+const sendError = 'Something went wrong. Please try again or email me directly.'
+
 export default function Contact() {
   const section = useRef<HTMLElement>(null)
+  const inFlight = useRef(false)
   const [ready, setReady] = useState<boolean | null>(null)
   const [copied, setCopied] = useState('')
   const [result, setResult] = useState<{ type: 'success' | 'error'; text: string }>()
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<ContactInput>({
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting, isValid } } = useForm<ContactInput>({
     resolver: validate,
+    mode: 'onChange',
     defaultValues: { name: '', email: '', subject: '', message: '', companyWebsite: '' },
   })
 
@@ -35,11 +41,15 @@ export default function Contact() {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       observer.disconnect()
-      void fetch('/api/contact', { signal: controller.signal }).then(async response => {
+      void fetch('/api/contact', {
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(6500)]),
+      }).then(async response => {
         if (!response.ok) return false
         const data: { enabled?: boolean } = await response.json()
         return data.enabled === true
-      }).then(setReady).catch(() => { if (!controller.signal.aborted) setReady(false) })
+      }).then(enabled => {
+        if (!controller.signal.aborted) setReady(enabled)
+      }).catch(() => { if (!controller.signal.aborted) setReady(false) })
     }, { rootMargin: '360px' })
     observer.observe(target)
     return () => {
@@ -50,21 +60,33 @@ export default function Contact() {
 
   async function submit(input: ContactInput) {
     setResult(undefined)
-    if (ready !== true) return
     try {
       const response = await fetch('/api/contact', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input),
         signal: AbortSignal.timeout(15_000),
       })
-      const data: { sent?: boolean; error?: string } = await response.json()
+      const data: { sent?: boolean } = await response.json()
       if (!response.ok || data.sent !== true) {
-        setResult({ type: 'error', text: data.error || 'The message could not be sent. You can email me directly.' })
+        setResult({ type: 'error', text: sendError })
         return
       }
       reset()
-      setResult({ type: 'success', text: 'Message sent. Thanks for reaching out.' })
+      setResult({ type: 'success', text: sendSuccess })
     } catch {
-      setResult({ type: 'error', text: 'Delivery could not be confirmed. You can email me directly.' })
+      setResult({ type: 'error', text: sendError })
+    }
+  }
+
+  async function submitForm(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (inFlight.current) return
+    inFlight.current = true
+    try {
+      await handleSubmit(submit)(event)
+    } catch {
+      setResult({ type: 'error', text: sendError })
+    } finally {
+      inFlight.current = false
     }
   }
 
@@ -84,15 +106,19 @@ export default function Contact() {
         <div className="contact-link"><MapPin size={18} />{profile.location}</div>
         <SocialLinks labels />
       </div>
-      <form className="surface contact-form" onSubmit={handleSubmit(submit)} noValidate>
+      {ready === null ? <div className="surface contact-form contact-alternative">
+        <p role="status" className="form-availability">Checking form availability…</p>
+      </div> : ready === false ? <div className="surface contact-form contact-alternative">
+        <h3>Email me directly</h3>
+        <p>Send questions about internships, projects or collaborations to my inbox.</p>
+        <a className="button secondary" href={'mailto:' + profile.email}><Mail size={16} aria-hidden="true" /> Open your email app <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div> : <form className="surface contact-form" onSubmit={submitForm} noValidate>
         <h3>Send a message</h3>
-        <p id="contact-availability" role="status" className="form-availability">
-          {ready === null ? 'Checking form availability…' : ready ? 'All fields are required.' : <>Email delivery requires configuration. <a href={'mailto:' + profile.email}>Email me directly <ArrowUpRight size={13} /></a>.</>}
-        </p>
+        <p className="form-availability">All fields are required.</p>
         <div className="form-fields">
           {fields.map(field => {
             const error = errors[field.name]?.message
-            const attrs = { id: 'contact-' + field.name, placeholder: field.placeholder, maxLength: field.max, required: true, 'aria-invalid': Boolean(error), 'aria-describedby': error ? 'error-' + field.name : undefined, ...register(field.name) }
+            const attrs = { id: 'contact-' + field.name, placeholder: field.placeholder, maxLength: field.max, required: true, readOnly: isSubmitting, 'aria-invalid': Boolean(error), 'aria-describedby': error ? 'error-' + field.name : undefined, ...register(field.name) }
             return <div key={field.name} className={field.name === 'subject' || field.name === 'message' ? 'wide' : undefined}>
               <label htmlFor={attrs.id}>{field.label}</label>
               {field.name === 'message' ? <textarea {...attrs} rows={4} /> : <input {...attrs} type={field.name === 'email' ? 'email' : 'text'} autoComplete={'autoComplete' in field ? field.autoComplete : undefined} />}
@@ -101,9 +127,11 @@ export default function Contact() {
           })}
         </div>
         <div className="form-trap" aria-hidden="true"><label htmlFor="company-website">Company website</label><input id="company-website" tabIndex={-1} autoComplete="off" {...register('companyWebsite')} /></div>
-        <button disabled={ready !== true || isSubmitting} className="button primary" type="submit" aria-describedby="contact-availability">{isSubmitting ? 'Sending…' : 'Send message'} <Send size={16} /></button>
+        <button disabled={!isValid || isSubmitting} className="button primary" type="submit" aria-busy={isSubmitting}>
+          {isSubmitting ? <>Sending… <LoaderCircle className="contact-spinner" size={16} aria-hidden="true" /></> : <>Send message <Send size={16} aria-hidden="true" /></>}
+        </button>
         {result && <p className={'form-result ' + result.type} role={result.type === 'error' ? 'alert' : 'status'}>{result.text}</p>}
-      </form>
+      </form>}
     </div>
   </section>
 }

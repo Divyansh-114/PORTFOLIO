@@ -59,12 +59,12 @@ Use an HTTPS data provider you are permitted to access. Set `LEETCODE_PROVIDER_U
 
 ## 12. Contact form
 
-1. Verify the sending domain in Resend. Set `RESEND_API_KEY` and `CONTACT_FROM`, using a sender on that domain. The visitor's address is the reply-to.
-2. Create or use an Upstash Redis database. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. The server enforces four requests per hashed client address and 35 overall per hour. The counter keys expire automatically.
+1. Create a sending-only `RESEND_API_KEY` and save it as a secret in the Vercel project's Production environment. Set `CONTACT_FROM` to an authorized sender. For this owner-only form, `onboarding@resend.dev` can send to the Gmail address used to sign up for Resend. A Resend-verified sending domain also works. The visitor's validated address is the reply-to.
+2. Connect Upstash Redis to Production through Vercel Marketplace, or set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for an existing database. The app also accepts the Marketplace pair `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Redis enforces four requests per hashed client address and 35 overall per hour. A hashed submission fingerprint keeps the same Resend idempotency key for repeat requests for 24 hours.
 3. Set `CONTACT_ALLOWED_ORIGIN` only if you need to pin submissions to one origin. For ordinary Vercel deployments the endpoint checks the current deployment host.
-4. Test delivery on a Vercel preview using an address you control. Confirm receipt and reply-to behavior.
+4. Redeploy after saving the settings. Submit one labeled test through the site, then check Resend delivery status and the Gmail inbox. Confirm the visitor address in Reply-To.
 
-The form advertises delivery only when all four required server settings are present. A mismatched origin, invalid submission, limit, or upstream failure returns an error. Email remains available through the direct link.
+The form appears when the server has a sender, a Resend key and a usable Redis configuration. The direct email option is available when the form is unavailable.
 
 ## 13. Deploy to Vercel
 

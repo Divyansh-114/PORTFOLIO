@@ -50,7 +50,7 @@ function localEndpoints(): Plugin {
 
 export default defineConfig(({ mode, isPreview }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  for (const key of ['GITHUB_TOKEN', 'LEETCODE_PROVIDER_URL', 'LEETCODE_PROVIDER_TOKEN', 'RESEND_API_KEY', 'CONTACT_FROM', 'CONTACT_ALLOWED_ORIGIN', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN']) {
+  for (const key of ['GITHUB_TOKEN', 'LEETCODE_PROVIDER_URL', 'LEETCODE_PROVIDER_TOKEN', 'RESEND_API_KEY', 'CONTACT_FROM', 'CONTACT_ALLOWED_ORIGIN', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_URL', 'KV_REST_API_TOKEN']) {
     if (process.env[key] === undefined && env[key]) process.env[key] = env[key]
   }
   return { appType: isPreview ? 'mpa' : 'spa', plugins: [react(), tailwind(), localEndpoints()] }

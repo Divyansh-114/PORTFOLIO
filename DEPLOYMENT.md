@@ -42,7 +42,7 @@ In Vercel, open the project and go to **Settings → Environment Variables**. Ch
 | `GITHUB_TOKEN` | Server-only token for the GitHub contribution calendar |
 | `LEETCODE_PROVIDER_URL`, `LEETCODE_PROVIDER_TOKEN` | Permitted LeetCode data provider and optional server-only authentication |
 | `RESEND_API_KEY`, `CONTACT_FROM` | Server-only email delivery and verified sender |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Server-only rate limiting required to enable the contact form |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Server-only contact rate limiting and retry protection. The Vercel Marketplace pair `KV_REST_API_URL`, `KV_REST_API_TOKEN` also works. |
 | `CONTACT_ALLOWED_ORIGIN` | Optional contact submission origin override |
 
 Use [the environment template](.env.example) for local development. Keep secrets in Vercel or an ignored `.env.local` file. The public GitHub account and repository metrics can work without a token. Provider errors leave the profile and direct email links available.
