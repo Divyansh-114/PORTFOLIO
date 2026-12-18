@@ -30,8 +30,8 @@ export function CertificateCard({ certificate, heading: Heading = 'h3' }: { cert
     </dl>
     <div className="inline-actions">
       <CertificateButton title={certificate.title} document={certificate.document} verificationNote={certificate.verificationNote} />
-      <ExternalLink className="button secondary" href={certificate.verificationUrl} aria-label={`Verify ${certificate.title}`}>
-        Verify <ArrowUpRight size={16} />
+      <ExternalLink className="button secondary" href={certificate.verificationUrl} aria-label={`Verify Credential for ${certificate.title}`}>
+        Verify Credential <ArrowUpRight size={16} />
       </ExternalLink>
     </div>
   </article>

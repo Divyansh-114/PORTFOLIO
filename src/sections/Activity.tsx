@@ -45,8 +45,7 @@ function Heatmap({ days, label }: { days: ActivityDay[]; label: string }) {
 
 function GitHubPanel({ activity }: { activity: GitHubActivity }) {
   const stats = [
-    ['Public repos', activity.repositories], ['Followers', activity.followers], ['Following', activity.following],
-    ['Public repo stars', activity.stars],
+    ['Public repos', activity.repositories], ['Contributions', activity.contributions?.total ?? null], ['Public repo stars', activity.stars],
   ] as const
   return <>
     <dl className="activity-metrics">{stats.map(([label, value]) => value === null ? null : <div key={label}><dt>{label}</dt><dd>{value.toLocaleString('en')}</dd></div>)}</dl>
@@ -132,7 +131,7 @@ export default function Activity() {
   }, [inRange])
 
   return <section ref={target} className="page-section shell" id="activity" aria-labelledby="activity-title">
-    <SectionHeading label="Coding activity" title="Building & problem solving." id="activity-title" />
+    <SectionHeading title="Coding activity." id="activity-title" />
     <div className="activity-grid">
       <article id="github" className="surface activity-card">
         <div className="activity-head"><span className="tile-icon"><Github size={21} /></span><div><h3>GitHub activity</h3><p>{profile.githubUsername}</p></div><ExternalLink className="icon-button" href={profile.github} aria-label="Open GitHub profile"><ArrowUpRight size={18} /></ExternalLink></div>

@@ -7,8 +7,11 @@ import { ExternalLink, Tags } from './Common'
 
 export function ProjectArt({ project, eager = false }: { project: Project; eager?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const thumbnail = localAsset(project.thumbnail)
-  if (thumbnail) return <div className="project-art"><img src={thumbnail} loading={eager ? 'eager' : 'lazy'} width={640} height={320} alt={project.title + ' application'} /></div>
+  const image = project.thumbnail
+  const thumbnail = localAsset(image?.src)
+  if (thumbnail && image) return <div className="project-art project-screenshot">
+    <img src={thumbnail} loading={eager ? 'eager' : 'lazy'} decoding="async" width={image.width} height={image.height} alt={image.alt} />
+  </div>
 
   return <div className={'project-art art-' + project.artwork} aria-hidden="true">
     <svg viewBox="0 0 520 222" preserveAspectRatio="xMidYMid slice" focusable="false">
@@ -48,26 +51,30 @@ export function ProjectArt({ project, eager = false }: { project: Project; eager
 export function ProjectLinks({ project, caseStudy = false }: { project: Project; caseStudy?: boolean }) {
   const demoUrl = project.liveDemoAvailable === false ? undefined : externalUrl(project.liveDemoUrl)
   const links = [
-    { label: 'Repository', url: externalUrl(project.githubUrl, 'github.com'), Icon: Github },
+    { label: 'GitHub', url: externalUrl(project.githubUrl, 'github.com'), Icon: Github },
     { label: 'Notebook', url: externalUrl(project.notebookUrl), Icon: BookOpen },
     { label: 'Watch demo', url: externalUrl(project.videoDemoUrl), Icon: Play },
     { label: 'Documentation', url: externalUrl(project.documentationUrl), Icon: FileText },
   ]
   return <div className="project-links">
     {demoUrl && <ExternalLink className="button primary live-demo-link" href={demoUrl} aria-label={'Live Demo for ' + project.title}>Live Demo <ArrowUpRight size={16} aria-hidden="true" /></ExternalLink>}
-    {caseStudy && <Link className="case-link" to={'/projects/' + project.slug}>Case study <ArrowUpRight size={15} /></Link>}
+    {caseStudy && <Link className="case-link" aria-label={'Case study for ' + project.title} to={'/projects/' + project.slug}>Case Study <ArrowUpRight size={15} /></Link>}
     {links.map(({ label, url, Icon }) => url && <ExternalLink key={label} href={url} aria-label={label + ' for ' + project.title}><Icon size={15} />{label}</ExternalLink>)}
   </div>
 }
 
-export default function ProjectCard({ project }: { project: Project }) {
-  return <article className="project-card surface">
+export default function ProjectCard({ project, spotlight = false }: { project: Project; spotlight?: boolean }) {
+  return <article className={'project-card surface' + (spotlight ? ' project-spotlight' : '')}>
     <ProjectArt project={project} />
     <div className="project-card-body">
       <p className="category">{project.category}</p>
       <h3><Link to={'/projects/' + project.slug}>{project.title}</Link></h3>
+      {project.subtitle && <p className="project-subtitle">{project.subtitle}</p>}
       <p>{project.description}</p>
-      <ul className="project-highlights">{project.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+      <div className="project-evidence">
+        {project.highlightScope && <p className="evidence-label">{project.highlightScope}</p>}
+        <ul className="project-highlights">{project.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+      </div>
       <Tags items={project.technologies.slice(0, 4)} />
       <ProjectLinks project={project} caseStudy />
     </div>

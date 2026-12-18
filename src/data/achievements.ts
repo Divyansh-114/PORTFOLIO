@@ -1,4 +1,5 @@
 import type { CertificateDocument } from './certifications'
+import { education } from './education'
 import { profile } from './profile'
 
 interface Achievement {
@@ -10,6 +11,7 @@ interface Achievement {
   certificate?: CertificateDocument
   verificationUrl?: string
   url?: string
+  related?: { path: string; label: string }
 }
 
 export const achievements: Achievement[] = [
@@ -20,10 +22,22 @@ export const achievements: Achievement[] = [
   {
     id: 'sih', rank: 'Top 50', title: 'Smart India Hackathon 2026', context: 'College-level internal selection · AGRISENSE',
     description: 'Selected among the Top 50 teams during the college-level internal evaluation for Smart India Hackathon.',
+    related: { path: '/projects/agrisense#recognition', label: 'AGRISENSE case study' },
   },
   {
     id: 'expo', rank: 'Grand Finalist', title: 'College Tech Expo', context: 'AGRISENSE',
     description: 'Reached the final stage of the college technology exhibition with an AI-powered agricultural advisory platform.',
+    related: { path: '/projects/agrisense#recognition', label: 'AGRISENSE case study' },
+  },
+  {
+    id: 'coding', rank: profile.solved, title: 'DSA Problems Solved', context: 'Competitive programming',
+    description: 'Practiced algorithm design through graph, tree and dynamic programming problems.',
+    url: profile.leetcode,
+  },
+  {
+    id: 'academic', rank: education[0].result, title: 'Academic CGPA', context: 'B.Tech CSE (Data Science) · PSIT Kanpur',
+    description: 'Cumulative grade point average in the undergraduate program.',
+    related: { path: '/#education', label: 'Academic timeline' },
   },
   {
     id: 'hackindia-spark-6', rank: 'Participant', title: 'HackIndia Spark 6', context: 'NIT Delhi · Bellatrix 2026',
@@ -36,10 +50,5 @@ export const achievements: Achievement[] = [
     description: 'Participated in the Adobe University Hackathon while studying at PSIT Kanpur.',
     certificate: { image: '/certificates/adobe-university-hackathon.webp', original: '/certificates/adobe-university-hackathon.pdf' },
     verificationUrl: 'https://unstop.com/certificate-preview/7c5a6198-1c72-4172-a874-972e6e8a0188',
-  },
-  {
-    id: 'coding', rank: profile.solved, title: 'DSA Problems Solved', context: profile.leetcodeUsername,
-    description: 'Practiced algorithmic problem-solving across fundamental and advanced data structures and algorithms.',
-    url: profile.leetcode,
   },
 ]

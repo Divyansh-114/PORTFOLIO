@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDownRight, ArrowRight, Download, Mail, MapPin, Terminal } from 'lucide-react'
 import { profile } from '../data/profile'
@@ -9,28 +9,50 @@ import { useReducedMotion } from '../lib/useReducedMotion'
 
 function TypingIntroduction() {
   const reduced = useReducedMotion()
-  const [state, setState] = useState({ role: 0, length: profile.roles[0].length, deleting: false })
-  const role = profile.roles[state.role]
+  const container = useRef<HTMLDivElement>(null)
+  const text = useRef<HTMLSpanElement>(null)
   useEffect(() => {
+    const target = container.current
+    const output = text.current
+    if (!target || !output) return
+    output.textContent = profile.roles[0]
     if (reduced) return
-    const done = state.length === role.length
-    const delay = state.deleting ? 22 : done ? 2350 : 42
-    const timer = window.setTimeout(() => {
-      if (done && !state.deleting) {
-        setState({ ...state, deleting: true })
-      } else if (state.deleting && state.length === 0) {
-        setState({ role: (state.role + 1) % profile.roles.length, length: 0, deleting: false })
-      } else {
-        setState({ ...state, length: state.length + (state.deleting ? -1 : 1) })
-      }
-    }, delay)
-    return () => window.clearTimeout(timer)
-  }, [reduced, role, state])
 
-  return <div className="typing">
+    let index = 0
+    let length = profile.roles[0].length
+    let deleting = true
+    let timer = 0
+
+    function advance() {
+      if (!output) return
+      if (deleting && length === 0) {
+        index = (index + 1) % profile.roles.length
+        deleting = false
+      } else {
+        length += deleting ? -1 : 1
+      }
+      const role = profile.roles[index]
+      output.textContent = role.slice(0, length)
+      const complete = !deleting && length === role.length
+      if (complete) deleting = true
+      timer = window.setTimeout(advance, complete ? 2550 : deleting ? 25 : 43)
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearTimeout(timer)
+      if (entry.isIntersecting) timer = window.setTimeout(advance, 3400)
+    })
+    observer.observe(target)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+    }
+  }, [reduced])
+
+  return <div className="typing" ref={container}>
     <Terminal aria-hidden="true" size={19} />
-    <span aria-hidden="true">{reduced ? profile.roles[0] : role.slice(0, state.length)}<i /></span>
-    <span className="sr-only">Career interests include machine learning engineering, data science, data analysis, deep learning and computer vision.</span>
+    <span aria-hidden="true"><span ref={text}>{profile.roles[0]}</span><i /></span>
+    <span className="sr-only">Internship interests include machine learning engineering, data science and computer vision.</span>
   </div>
 }
 
@@ -42,6 +64,7 @@ export default function Hero() {
       <h1 id="hero-title">Hi, I’m <span>{profile.name}.</span></h1>
       <TypingIntroduction />
       <p className="hero-description">{profile.introduction}</p>
+      <p className="hero-graduation">B.Tech CSE (Data Science) · Class of {profile.graduationYear}</p>
       <div className="hero-actions">
         <Link to="/#projects" className="button primary" onPointerMove={event => {
           if (event.pointerType === 'touch') return

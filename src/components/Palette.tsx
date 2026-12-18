@@ -25,7 +25,7 @@ export default function Palette({ open, close, toggleTheme }: { open: boolean; c
         <Command.Empty>No commands found.</Command.Empty>
         <Command.Group heading="Navigation">
           {navigation.map(item => <Command.Item key={item.label} onSelect={() => go(sectionUrl(item.hash))}><ArrowRight size={16} /> Go to {item.label}</Command.Item>)}
-          <Command.Item onSelect={() => go('/certifications')}><ArrowRight size={16} /> Go to Certifications</Command.Item>
+          <Command.Item onSelect={() => go('/certifications')}><ArrowRight size={16} /> Browse all certifications</Command.Item>
         </Command.Group>
         <Command.Group heading="Project case studies">
           {projects.map(project => <Command.Item key={project.id} keywords={[project.category, ...project.filters]} onSelect={() => go('/projects/' + project.slug)}><FolderOpen size={16} />{project.title}</Command.Item>)}

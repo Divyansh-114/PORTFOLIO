@@ -15,26 +15,42 @@ interface ArchitectureNode {
   detail: string
 }
 
+export interface ModelComparisonRow {
+  model: string
+  validationMae: number
+  testMae: number
+  testR2: number
+  selected?: boolean
+}
+
 export interface Project {
   id: string
   slug: string
   title: string
+  subtitle?: string
   description: string
   detailedDescription: string
   category: string
   filters: readonly (typeof categories)[number][]
   technologies: string[]
   highlights: string[]
+  highlightScope?: string
   githubUrl: string
   liveDemoUrl: string
   liveDemoAvailable?: boolean
   notebookUrl: string
   videoDemoUrl: string
   documentationUrl: string
-  thumbnail: string
+  thumbnail?: ProjectImage
   screenshots: ProjectImage[]
   achievements: string[]
   modelMetrics: { label: string; value: string; sourceUrl?: string }[]
+  evaluation?: {
+    title: string
+    protocol: string
+    sourceUrl: string
+    comparison?: ModelComparisonRow[]
+  }
   evaluationFigures: ProjectImage[]
   inferenceExamples: (ProjectImage & { prediction: string; confidence?: string })[]
   architectureFigure?: ProjectImage
@@ -54,120 +70,168 @@ export interface Project {
 // Populate modelMetrics, evaluationFigures and inferenceExamples with verified results only.
 const pendingAssets = {
   githubUrl: '', liveDemoUrl: '', notebookUrl: '', videoDemoUrl: '', documentationUrl: '',
-  thumbnail: '', screenshots: [], achievements: [], modelMetrics: [], evaluationFigures: [], inferenceExamples: [],
+  screenshots: [], achievements: [], modelMetrics: [], evaluationFigures: [], inferenceExamples: [],
 }
+
+const priceReports = profile.github + '/PRICE-PILOT/blob/b173e7bfb767bec92d2789f69ff2c2330961fd69/reports/'
+const plantNotebook = profile.github + '/PLANT_DISEASE/blob/b240f5ea6b4e9ea6daa8f9c9bd32a495564b8396/Plant_Diseases.ipynb'
+const augmentedNotebook = profile.github + '/MACHINE_LEARNING_MODELS/blob/13c01c7c5456e809145c107b92d2bf7c007e5d0b/Plant_Diseases.ipynb'
 
 export const projects: Project[] = [
   {
     ...pendingAssets,
-    id: 'plant-disease', slug: 'plant-disease-detection',
-    title: 'Plant Disease Classification', category: 'Computer Vision',
-    filters: ['Computer Vision', 'Deep Learning'],
-    description: 'A multiclass vision system for identifying plant diseases from leaf images using transfer learning.',
-    detailedDescription: 'This project uses leaf photographs to classify plant diseases across 38 PlantVillage categories. It covers image preparation, CNN-based transfer learning, evaluation, and image-based inference.',
-    technologies: ['TensorFlow', 'Keras', 'Python', 'Transfer Learning', 'CNNs', 'Google Colab', 'NumPy', 'Matplotlib'],
-    highlights: ['38 categories', '224 × 224 input'],
-    githubUrl: profile.github + '/MACHINE_LEARNING_MODELS',
-    notebookUrl: profile.github + '/MACHINE_LEARNING_MODELS/blob/main/Plant_Diseases.ipynb',
-    featured: true, status: 'Notebook project', artwork: 'vision',
-    workflow: ['Leaf image', '224 × 224 preprocessing', 'CNN feature extraction', '38-class prediction'],
+    id: 'price-pilot', slug: 'price-pilot',
+    title: 'PRICE-PILOT', subtitle: 'Explainable Machine Learning for Used-Car Valuation', category: 'Machine Learning · Predictive Analytics',
+    filters: ['Machine Learning', 'Data Analytics'],
+    description: 'Estimate Indian used-car listing prices with a Random Forest and see how each input affects the valuation through Tree SHAP.',
+    detailedDescription: 'PRICE-PILOT connects a valuation model to a full web application. Visitors can get an estimate, export a PDF, compare vehicles and explore historical market analytics. Account holders can save vehicles and revisit their valuation history.',
+    technologies: ['Python', 'Scikit-learn', 'SHAP', 'FastAPI', 'React', 'Pandas', 'NumPy', 'Random Forest', 'Supabase', 'PostgreSQL', 'Vercel'],
+    highlights: ['R² 0.910', 'MAE ₹1,05,559', '2,284 held-out listings'],
+    highlightScope: 'Separate Colab experiment',
+    githubUrl: profile.github + '/PRICE-PILOT',
+    liveDemoUrl: 'https://price-pilot-2.vercel.app/app',
+    documentationUrl: priceReports + 'PRICE_PILOT_COMPLETE_ML_REPORT.pdf',
+    notebookUrl: 'https://colab.research.google.com/github/Divyansh-114/PRICE-PILOT/blob/main/notebooks/price_model_experiment.ipynb',
+    featured: true, status: 'Live · Guest access', artwork: 'signal',
+    thumbnail: { src: '/images/projects/price-pilot/valuation-shap.webp', alt: 'PRICE-PILOT valuation with a rupee estimate and a Tree SHAP feature breakdown', width: 1080, height: 750 },
+    workflow: ['Vehicle details', 'Original feature preprocessing', 'Random Forest valuation', 'Tree SHAP explanation'],
+    architecture: {
+      flow: [
+        { title: 'React on Vercel', detail: 'Guests enter vehicle specifications and receive an estimate and a feature breakdown.' },
+        { title: 'FastAPI on Vercel', detail: 'Same-origin Python functions validate requests, manage sessions and generate PDFs.' },
+        { title: 'Random Forest and SHAP', detail: 'The checksum-verified original model estimates listing prices. Tree SHAP explains the estimate relative to its baseline.' },
+      ],
+      services: [
+        { title: 'Supabase PostgreSQL', detail: 'User-scoped persistence for accounts, saved vehicles, comparisons and history.' },
+        { title: 'GitHub Actions', detail: 'Migration, backend, frontend and browser checks run before production promotion.' },
+      ],
+    },
+    modelMetrics: [
+      { label: 'Validation-selected model', value: 'Random Forest' },
+      { label: 'Held-out R²', value: '0.910' },
+      { label: 'Held-out MAE', value: '₹1,05,559' },
+      { label: 'Held-out listings', value: '2,284' },
+      { label: 'Candidates evaluated', value: '10' },
+    ],
+    evaluation: {
+      title: 'Colab model comparison',
+      protocol: 'The experiment used grouped training, validation, calibration and test splits. Validation MAE selected the candidate before the 2,284 test rows were scored. The original Random Forest serves live valuations.',
+      sourceUrl: priceReports + 'MODEL_METRICS.csv',
+      comparison: [
+        { model: 'Random Forest', validationMae: 104789, testMae: 105559, testR2: 0.910, selected: true },
+        { model: 'Extra Trees', validationMae: 105271, testMae: 97921, testR2: 0.935 },
+        { model: 'Histogram boosting', validationMae: 106871, testMae: 101158, testR2: 0.921 },
+      ],
+    },
+    screenshots: [
+      { src: '/images/projects/price-pilot/dashboard.webp', alt: 'Live PRICE-PILOT guest dashboard with vehicle valuation fields and a historical market chart', caption: 'Guest dashboard and historical market snapshot.', width: 1080, height: 750 },
+      { src: '/images/projects/price-pilot/valuation-shap.webp', alt: 'Sample Creta valuation with Tree SHAP contributions and a Download PDF button', caption: 'A sample valuation with feature contributions and PDF export.', width: 1080, height: 750 },
+      { src: '/images/projects/price-pilot/market-analytics.webp', alt: 'Live market insights with historical CarDekho vehicle counts, filters, and price and fuel charts', caption: 'Market analytics use archived CarDekho listings.', width: 1080, height: 750 },
+      { src: '/images/projects/price-pilot/model-intelligence.webp', alt: 'Research dashboard with ten regression candidates and held-out results for the three shortlisted models', caption: 'The research dashboard separates candidate scores from the active model.', width: 1080, height: 750 },
+    ],
     sections: [
-      { title: 'Problem & objective', text: 'Visual symptoms can look similar across plant species and diseases. The objective is to map a leaf photograph to one of the supported categories for a repeatable image classification workflow.' },
-      { title: 'Dataset', text: 'PlantVillage provides the labeled leaf images for 38 categories. Preparing the inputs at 224 × 224 gives the model a consistent spatial resolution.' },
-      { title: 'Training methodology', text: 'Transfer learning uses a convolutional feature extractor as the starting point. Data augmentation varies the training inputs, and the classifier maps extracted features to the plant disease categories.' },
-      { title: 'Evaluation approach', text: 'Training and validation curves can reveal divergence during training. A confusion matrix helps identify categories the model mixes up, and labeled inference examples can show how scores vary across inputs.' },
-      { title: 'Development challenges & next steps', text: 'Lighting, backgrounds and camera framing in field photographs can differ from the dataset. A separate field-image evaluation would help measure this generalization gap.' },
+      { title: 'Business problem', text: 'Buyers comparing used cars need a reference price and an explanation of the factors behind it. The estimate uses historical advertised prices in INR and can be compared with a seller’s asking price.' },
+      { title: 'Dataset overview', text: 'The archived Indian CarDekho dataset contains 15,411 listings across 32 brands and 120 model labels. The available target is an advertised price. The archive supplies neither transaction dates nor confirmed sale outcomes.' },
+      { title: 'Data cleaning', text: 'The Colab cohort retained 15,240 rows after removing 167 duplicate business rows and four electric listings. Invalid zero-seat values were treated as missing. Matching input configurations were grouped before splitting to limit train-to-test leakage.' },
+      { title: 'Exploratory data analysis', text: 'The median advertised price was ₹5,56,000. The audit flagged 1,386 prices beyond the 1.5× IQR fences. Those rows stayed in the study so the evaluation could expose error in expensive and rare segments.' },
+      { title: 'Feature engineering', text: 'The experiment used model and vehicle specifications, log-transformed distance, grouped rare model labels and fitted preprocessing inside the training folds. The live estimator uses its preserved feature encoding and input order.' },
+      { title: 'Model selection', text: 'Ten regressors covered linear baselines, individual trees, tree ensembles, histogram boosting and an MLP. Grouped cross-validation informed tuning. Among candidates within the stated artifact and latency budgets, Random Forest had the lowest validation MAE.' },
+      { title: 'Evaluation metrics', text: 'R² measures explained variance and MAE expresses average error in rupees. Extra Trees had the smallest final test MAE among the shortlisted models, while Random Forest had already been selected on validation. The ranking change exposes sensitivity to the holdout.' },
+      { title: 'Explainable AI with Tree SHAP', text: 'The live result shows how vehicle inputs moved the estimate up or down from the model baseline. The PDF includes the submitted specifications and feature breakdown. The contributions describe how the model behaves.' },
+      { title: 'Backend and API integration', text: 'FastAPI serves valuation, explanations and report export to the React app under the same origin. Guests can compare vehicles and use calculators. Signed-in users can also use the buying assistant and authorized account tools.' },
+      { title: 'Database architecture', text: 'Supabase PostgreSQL stores accounts, saved vehicles, comparisons and prediction history. HTTP-only sessions and user-scoped queries keep access tied to the signed-in account.' },
+      { title: 'Deployment', text: 'Vercel serves the static React frontend and Python functions. Release checks cover migrations, API flows, guest valuations, browser interactions and downloads before promotion.' },
+      { title: 'Challenges and solutions', text: 'The original serialized model depended on a specific notebook feature order. The release reconstructed that preprocessing and verified the artifact checksum. The separate Colab study used grouped splits to address repeated input configurations.' },
+      { title: 'Model limitations', text: 'Listing prices are proxies for completed sales. Sparse electric and premium segments limit what the archival experiment can establish. Independent completed-sale accuracy for the original deployed artifact is still unverified, and prediction intervals are research only.' },
+      { title: 'Future improvements', text: 'Evaluate both artifacts on authorized, dated completed-sale records. Compare error and coverage by segment, then benchmark candidate serving behavior in a preview deployment.' },
     ],
   },
   {
     ...pendingAssets,
     id: 'agrisense', slug: 'agrisense',
-    title: 'AGRISENSE', category: 'Applied AI',
+    title: 'AGRISENSE', subtitle: 'AI-Powered Agricultural Decision Support Platform', category: 'Applied AI · Agriculture',
     filters: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'Data Analytics'],
-    description: 'Compare crops, screen leaf photos and explore seven-day weather forecasts and mandi prices across India.',
-    detailedDescription: 'AGRISENSE brings soil measurements, leaf screening and local market data into one dashboard. Open the demo without an account, choose an Indian city for the forecast or compare dated crop prices across markets.',
-    technologies: ['React', 'Node.js', 'ONNX Runtime', 'Vercel', 'MobileNetV3', 'MiniLM', 'Recharts', 'Tailwind CSS'],
-    highlights: ['22 crops to compare', '15 leaf classes'],
+    description: 'Compare crops against reference records, screen leaf photos with an ONNX classifier, and explore local forecasts and dated mandi prices.',
+    detailedDescription: 'AGRISENSE gives Indian users one dashboard for crop comparison, leaf screening and agricultural information. The public Vercel deployment works without an account and connects each view to a named model, dataset or data provider.',
+    technologies: ['React', 'Node.js', 'ONNX Runtime', 'MobileNetV3', 'MiniLM', 'Sharp', 'Recharts', 'Tailwind CSS', 'Vercel'],
+    highlights: ['22 crop labels', '15 leaf classes', '7-day forecasts'],
+    highlightScope: 'Live application scope',
     githubUrl: profile.github + '/AGRISENSE',
     liveDemoUrl: 'https://agrisense-two-fawn.vercel.app/',
-    documentationUrl: profile.github + '/AGRISENSE/blob/main/docs/VERIFICATION.md',
-    achievements: ['Top 50 · Smart India Hackathon college-level internal selection', 'Grand Finalist · College Tech Expo'],
-    featured: true, status: 'Live · No sign-in required', artwork: 'field',
-    workflow: ['Soil readings or leaf photo', 'Node.js API', 'Crop comparison or leaf classification', 'Dashboard results'],
-    sections: [
-      { title: 'Crop comparison', text: 'Enter nutrient ratios, temperature, humidity, soil pH and rainfall. AGRISENSE finds the 15 closest matches among 2,200 reference records and shows how often the leading crop appears. You can compare your readings with the observed ranges for another crop.' },
-      { title: 'Leaf screening', text: 'Upload a tomato, potato or bell pepper leaf photo to see the three highest scores from a public PlantVillage MobileNetV3 model. The classifier covers 15 classes. A specialist should confirm suspected disease before treatment.' },
-      { title: 'Weather and market prices', text: 'Open-Meteo supplies the seven-day forecast. The market view charts available AGMARKNET prices across five states and shows arrival dates so visitors can judge how recent each quote is.' },
-      { title: 'Deployment', text: 'Vercel hosts the React interface and a Node.js API. ONNX Runtime runs leaf classification and MiniLM topic matching on the CPU. The assistant connects supported questions to weather, prices, agricultural news and official scheme portals.' },
-    ],
+    documentationUrl: profile.github + '/AGRISENSE/blob/1d8e4e57278cf58c107c3c64cef6bbcce311341c/docs/VERIFICATION.md',
+    achievements: ['Top 50 · Smart India Hackathon 2026 internal college selection', 'Grand Finalist · College Tech Expo'],
+    featured: true, status: 'Live · Guest access', artwork: 'field',
+    thumbnail: { src: '/images/projects/agrisense/weather.webp', alt: 'AGRISENSE dashboard showing Kanpur weather and a seven-day forecast', width: 1080, height: 750 },
+    workflow: ['Soil readings or leaf photo', 'Same-origin API', 'Reference lookup or ONNX inference', 'Dashboard results'],
+    architecture: {
+      flow: [
+        { title: 'React dashboard', detail: 'Crop and leaf forms, weather, market prices and advisory links.' },
+        { title: 'Node.js API on Vercel', detail: 'Validates submissions and dispatches requests to inference, reference data or external providers.' },
+        { title: 'CPU inference and data', detail: 'Sharp prepares images, ONNX Runtime runs the published models, and a dataset lookup compares crop inputs.' },
+      ],
+      services: [
+        { title: 'Live provider feeds', detail: 'Open-Meteo, AGMARKNET via Mandi API, Google News and optional public ThingSpeak channels.' },
+        { title: 'Local preferences', detail: 'The browser stores selected city, theme and preferences without an account.' },
+      ],
+    },
     screenshots: [
-      { src: '/images/projects/agrisense/weather.jpg', alt: 'AGRISENSE weather view for Kanpur with a seven-day forecast and precipitation chart', caption: 'Kanpur forecast with daily highs, lows and rainfall estimates.', width: 1440, height: 1000 },
-      { src: '/images/projects/agrisense/market.jpg', alt: 'AGRISENSE market filters, wheat price history and dated market records for Uttar Pradesh', caption: 'Wheat prices in rupees per quintal, with dated market comparisons.', width: 1440, height: 1000 },
+      { src: '/images/projects/agrisense/weather.webp', alt: 'AGRISENSE weather view for Kanpur with seven daily forecasts and a precipitation chart', caption: 'Open-Meteo weather forecast for Kanpur.', width: 1080, height: 750 },
+      { src: '/images/projects/agrisense/market.webp', alt: 'AGRISENSE market filters, wheat price history and dated market records for Uttar Pradesh', caption: 'Available mandi prices in rupees per quintal with arrival dates.', width: 1080, height: 750 },
+    ],
+    sections: [
+      { title: 'Problem statement', text: 'Crop reference data, weather forecasts, market prices and leaf screening are spread across different tools. The project brings them into one interface for everyday comparison and exploration.' },
+      { title: 'Proposed solution', text: 'The dashboard combines a soil-input form, a leaf upload flow, provider data and advisory links, with separate explanations of what each result represents.' },
+      { title: 'Data sources', text: 'Crop comparisons use Atharva Ingle’s public Crop Recommendation Dataset. Market quotes come from AGMARKNET through Mandi API. Open-Meteo provides weather estimates, and published government references supply selected fertilizer prices and scheme links.' },
+      { title: 'Crop comparison pipeline', text: 'The service scales differences in seven inputs by the observed dataset ranges and finds the 15 closest rows among 2,200 reference observations. The leading crop is the most frequent label in that neighborhood. The dataset contains 22 crop labels.' },
+      { title: 'Disease classification pipeline', text: 'Sharp validates and normalizes images. The public imaflower PlantVillage MobileNetV3 ONNX model scores 15 tomato, potato and bell pepper classes. The API returns up to three class scores for review.' },
+      { title: 'API integrations and advisory', text: 'Open-Meteo returns seven forecast dates. The market view shows the latest dated records available from its five-state feed. MiniLM matches supported questions to app tools, provider data and official agricultural schemes.' },
+      { title: 'User interface', text: 'Responsive views provide crop comparisons, image previews and charts. The dashboard supports light and dark modes, selected Hindi translations and a preferred city saved in the browser.' },
+      { title: 'Technical challenges', text: 'The original frontend prototype used mock data. The public release handles provider gaps, labels timestamps and uses pinned model files with checksum verification. An optional public ThingSpeak channel can demonstrate sensor integration.' },
+      { title: 'Personal contributions', text: 'I built the original React dashboard and navigation, including the crop recommendation and leaf screening interfaces. The live release connects those workflows to public data and published models. AGRISENSE’s competition results belong to the team.' },
+      { title: 'Limitations', text: 'Crop matches describe the reference dataset and cannot predict local yield. Leaf scores are uncalibrated and field diagnosis needs expert review. The public sensor example is a published test channel. Market coverage and weather estimates depend on the providers.' },
+      { title: 'Future scope', text: 'Evaluate leaf screening on field images, improve localization and validate recommendations with region-specific data. Farm hardware validation would require an authorized channel and documented sensors.' },
     ],
   },
   {
     ...pendingAssets,
-    id: 'price-pilot', slug: 'price-pilot',
-    title: 'PRICE-PILOT', category: 'Predictive Analytics',
-    filters: ['Machine Learning', 'Data Analytics'],
-    description: 'An AI-powered vehicle valuation and intelligence platform for the Indian used-car market.',
-    detailedDescription: 'PRICE-PILOT serves the original Random Forest to estimate advertised prices in Indian rupees. Guest mode includes valuations, Tree SHAP explanations, PDF reports, comparisons, recommendations, historical market analytics and calculators. Signed-in users can save vehicles, revisit prediction history and use the Gemma buying assistant.',
-    technologies: ['React', 'FastAPI', 'Scikit-learn', 'SHAP', 'Gemma 4', 'Supabase', 'PostgreSQL', 'Vercel', 'GitHub Actions'],
-    highlights: ['Guest mode and accounts', 'SHAP explanations'],
-    githubUrl: profile.github + '/PRICE-PILOT',
-    liveDemoUrl: 'https://price-pilot-2.vercel.app/',
-    documentationUrl: profile.github + '/PRICE-PILOT/blob/main/reports/PRICE_PILOT_COMPLETE_ML_REPORT.pdf',
-    notebookUrl: 'https://colab.research.google.com/github/Divyansh-114/PRICE-PILOT/blob/main/notebooks/price_model_experiment.ipynb',
-    featured: true, status: 'Live · Guest mode and accounts', artwork: 'signal',
-    workflow: ['Vehicle details', 'Original feature preprocessing', 'Random Forest valuation', 'SHAP explanation'],
-    architecture: {
-      flow: [
-        { title: 'React on Vercel', detail: 'The workspace provides guest valuations, signed-in history and a Model Intelligence dashboard.' },
-        { title: 'FastAPI on Vercel', detail: 'Same-origin Python Functions handle account sessions, validate requests, and generate PDFs.' },
-        { title: 'Scikit-learn and SHAP', detail: 'The checksum-verified original Random Forest estimates archived listing prices. Tree SHAP reconciles each estimate to the model baseline.' },
-      ],
-      services: [
-        { title: 'GitHub Actions', detail: 'Runs PostgreSQL migration, backend, frontend and browser checks. Verified candidates are staged on Vercel before promotion.' },
-        { title: 'Supabase PostgreSQL', detail: 'HTTP-only sessions and user-scoped queries protect accounts, saved vehicles, comparisons and prediction history.' },
-        { title: 'Gemma 4', detail: 'FastAPI calls the hosted model for signed-in chat and executes typed app tools, including loan and historical-market queries.' },
-      ],
+    id: 'plant-disease', slug: 'plant-disease-detection',
+    title: 'Plant Disease Classification', subtitle: 'Deep Learning-Based Multiclass Image Classification', category: 'Computer Vision',
+    filters: ['Computer Vision', 'Deep Learning'],
+    description: 'Classify 38 PlantVillage categories using a frozen MobileNetV2 backbone and evaluate two notebook runs on stratified image splits.',
+    detailedDescription: 'The TensorFlow and Keras notebooks use transfer learning to classify healthy and diseased leaf images. The dedicated project repository contains a baseline, while the linked experiments repository records a separate run with training augmentation.',
+    technologies: ['TensorFlow', 'Keras', 'MobileNetV2', 'Python', 'Transfer Learning', 'NumPy', 'Matplotlib', 'Google Colab'],
+    highlights: ['95.56% baseline test accuracy', '54,305 images', '38 categories'],
+    highlightScope: 'PlantVillage notebook evaluation',
+    githubUrl: profile.github + '/PLANT_DISEASE',
+    notebookUrl: plantNotebook,
+    documentationUrl: profile.github + '/PLANT_DISEASE#readme',
+    featured: true, status: 'Notebook project', artwork: 'vision',
+    workflow: ['RGB leaf image', '224 × 224 resizing', 'Frozen MobileNetV2 and dense layers', '38-class softmax'],
+    modelMetrics: [
+      { label: 'Baseline training accuracy · epoch 6', value: '99.19%' },
+      { label: 'Baseline validation accuracy · epoch 6', value: '95.41%' },
+      { label: 'Baseline held-out test accuracy', value: '95.56%' },
+      { label: 'Augmentation run test accuracy', value: '70.12%', sourceUrl: augmentedNotebook },
+      { label: 'PlantVillage images', value: '54,305' },
+      { label: 'Held-out images per run', value: '5,431' },
+    ],
+    evaluation: {
+      title: 'PlantVillage notebook results',
+      protocol: 'The baseline restored the weights from epoch 6, which had the lowest validation loss. Its held-out accuracy was 95.56%. The separate run changed both image augmentation and the Adam learning rate and reached 70.12% on its test split. These results apply to the notebook datasets.',
+      sourceUrl: plantNotebook,
     },
-    screenshots: [
-      {
-        src: '/images/projects/price-pilot/dashboard.jpg',
-        alt: 'Live PRICE-PILOT guest dashboard with quick valuation fields and a historical market chart',
-        caption: 'Guest dashboard with the valuation form and historical market snapshot.',
-        width: 1440,
-        height: 1000,
-      },
-      {
-        src: '/images/projects/price-pilot/valuation-shap.jpg',
-        alt: 'Live Creta valuation of ₹9,30,180 with Tree SHAP contributions and a Download PDF button',
-        caption: 'Sample Creta valuation with Tree SHAP contributions and PDF export.',
-        width: 1440,
-        height: 1000,
-      },
-      {
-        src: '/images/projects/price-pilot/market-analytics.jpg',
-        alt: 'Live market insights with historical CarDekho vehicle counts, filters, and price and fuel charts',
-        caption: 'Market insights from the historical CarDekho dataset.',
-        width: 1440,
-        height: 1000,
-      },
-      {
-        src: '/images/projects/price-pilot/model-intelligence.jpg',
-        alt: 'Live research dashboard table with ten evaluated regression models and held-out results for three shortlisted candidates',
-        caption: 'Model Intelligence separates the Colab candidate comparison from the active production model.',
-        width: 1440,
-        height: 1000,
-      },
+    evaluationFigures: [
+      { src: '/images/projects/plant-disease/baseline-accuracy.webp', alt: 'Baseline notebook chart with training and validation accuracy over ten epochs', caption: 'Baseline accuracy by epoch. The saved run restored weights from epoch 6.', width: 950, height: 575 },
+      { src: '/images/projects/plant-disease/augmented-accuracy.webp', alt: 'Augmentation run chart showing training accuracy increasing to 87% while validation accuracy reaches 70.31%', caption: 'Accuracy in the separate augmentation run with Adam at 0.01.', width: 950, height: 575 },
     ],
     sections: [
-      { title: 'Production valuation pipeline', text: 'Vehicle model, age, distance, fuel, transmission and other specs go through the preserved notebook preprocessing and original Random Forest. Its target is historical advertised prices in INR. Tree SHAP reconciles the estimate to a baseline, and the app exports the valuation, submitted specifications and explanation as a PDF.' },
-      { title: 'Colab model comparison', text: 'Ten regression candidates were compared using grouped train, validation, calibration and test splits. The validation-selected research Random Forest reached R² 0.910 and MAE ₹1,05,559 on 2,284 held-out listings. Extra Trees had lower test MAE, ₹97,921, after scoring higher on validation MAE. The results belong to the Colab experiment. The original production artifact has no verified independent completed-sale score.' },
-      { title: 'Guest mode and accounts', text: 'Guest mode keeps valuation, comparison, recommendations and calculators accessible. Production accounts use FastAPI and Supabase PostgreSQL for login, saved vehicles and prediction history. Published checks exercised the sign-in flow, persistence across sessions and isolation between two accounts.' },
-      { title: 'Buying assistant and historical tools', text: 'The signed-in Gemma assistant runs typed app tools, including EMI and historical market queries. The workspace also offers fair-deal analysis and a hypothetical depreciation scenario that varies age and annual distance. Market figures come from an archived CarDekho snapshot. Prediction intervals remain research after weak observed premium-segment coverage.' },
-      { title: 'How the release was verified', text: 'The Vercel release passed staged health, valuation and Tree SHAP checks. Automated tests covered API flows, browsers, download links, and small-screen navigation. The linked technical report includes the data audit, grouped evaluation, residual plots, SHAP figures and the release model decision.' },
+      { title: 'Dataset and preprocessing', text: 'Both notebooks load 54,305 color images from PlantVillage, sort the 38 folder labels and decode RGB images at 224 × 224. Stratified 80/10/10 splits yielded 43,444 training, 5,430 validation and 5,431 test images per run.' },
+      { title: 'Image augmentation', text: 'The augmented notebook applies random horizontal flips, rotation and zoom only to the training pipeline. The baseline uses resized images without augmentation and uses a lower Adam learning rate, so the runs cannot isolate the effect of augmentation.' },
+      { title: 'Model architecture and transfer learning', text: 'Both notebooks freeze an ImageNet-pretrained MobileNetV2 convolutional base. A flatten layer feeds four ReLU dense layers with batch normalization, followed by a 38-unit softmax classifier.' },
+      { title: 'Training and regularization', text: 'The notebooks train with sparse categorical cross-entropy, batch size 64 and up to ten epochs. Early stopping monitors validation loss and restores the best weights. Dropout was considered in comments and can be evaluated in a future run.' },
+      { title: 'Evaluation methodology', text: 'Training and validation accuracy come from the selected epoch in the saved Keras history. The notebooks call model.evaluate on test_ds after restoring weights. Next steps for error analysis include checking per-class recall and visually reviewing misclassified leaves.' },
+      { title: 'Real-world limitations', text: 'PlantVillage photos differ from field images in lighting and backgrounds. The notebooks resize training and evaluation batches, while the sample upload cell separately applies MobileNetV2 preprocessing. Consistent preprocessing and a field-image split are needed before using the notebook as a field classifier.' },
+      { title: 'Future improvements', text: 'Align preprocessing across training, testing and upload inference. Compare controlled augmentation runs and publish a confusion matrix, macro F1, precision and recall on a verified held-out set.' },
     ],
   },
   {

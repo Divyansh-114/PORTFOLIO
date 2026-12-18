@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowUp, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { ArrowUp, FileText, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { profile } from '../data/profile'
 import { projects } from '../data/projects'
 import { navigation, sectionUrl } from '../lib/navigation'
@@ -34,7 +34,7 @@ function useActiveSection() {
   }, [pathname, hash])
   const path = pathname.replace(/\/+$/, '') || '/'
   const projectPath = path === '/projects' || projects.some(item => path === '/projects/' + item.slug)
-  return path === '/' ? active : projectPath ? 'projects' : null
+  return path === '/' ? active : projectPath ? 'projects' : path === '/certifications' ? 'certifications' : null
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -95,7 +95,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     if (restoreFocus) requestAnimationFrame(() => previousFocus.current?.focus())
   }
 
-  const links = navigation.map(item => <Link
+  const links = (desktop = false) => navigation.filter(item => !desktop || !item.secondary).map(item => <Link
     key={item.label}
     className={active === item.hash ? 'active' : ''}
     aria-current={active === item.hash ? 'location' : undefined}
@@ -108,8 +108,9 @@ export default function Layout({ children }: { children: ReactNode }) {
     <header className="site-header shell">
       <div className="navigation-bar">
         <Link to="/" className="brand" aria-label={profile.monogram + ' ' + profile.name + ' home'}><span className="monogram">{profile.monogram}</span><span>{profile.name}</span></Link>
-        <nav className="desktop-nav" aria-label="Main navigation">{links}</nav>
+        <nav className="desktop-nav" aria-label="Main navigation">{links(true)}</nav>
         <div className="nav-actions">
+          <Link to="/resume" className="icon-button nav-resume" aria-label="View resume" title="View resume"><FileText size={17} aria-hidden="true" /><span>Resume</span></Link>
           <button type="button" className="command-trigger" title="Open command palette" aria-keyshortcuts="Control+k Meta+k" onClick={openPalette}>
             <Search size={17} aria-hidden="true" /><span className="sr-only">Open command palette</span><span className="shortcut">{mac ? '⌘ K' : 'Ctrl K'}</span>
           </button>
@@ -121,7 +122,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </button>
         </div>
       </div>
-      <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" data-open={menuOpen} inert={!menuOpen}>{links}</nav>
+      <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" data-open={menuOpen} inert={!menuOpen}>{links()}<Link to="/resume">Resume</Link></nav>
     </header>
     <main id="main-content" tabIndex={-1}>{children}</main>
     <footer className="site-footer">
@@ -137,7 +138,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             }} type="button">Back to top <ArrowUp size={16} /></button>
           </div>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} {profile.name}</span><span>Designed with curiosity. Built with code.</span></div>
+        <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} {profile.name}</span></div>
       </div>
     </footer>
     {paletteLoaded && <Suspense fallback={null}><Palette open={paletteOpen} close={closePalette} toggleTheme={toggleTheme} /></Suspense>}

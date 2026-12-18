@@ -6,7 +6,7 @@ import { achievements } from '../data/achievements'
 import { education } from '../data/education'
 import { internship } from '../data/experience'
 import { certifications } from '../data/certifications'
-import { exploring, skills } from '../data/skills'
+import { currentlyLearning, skills } from '../data/skills'
 import { localAsset } from '../lib/links'
 import { useReducedMotion } from '../lib/useReducedMotion'
 import { ExternalLink, SectionHeading, Tags } from '../components/Common'
@@ -61,13 +61,13 @@ export function Statistics() {
 
 export function About() {
   return <section className="page-section shell" id="about" aria-labelledby="about-title">
-    <SectionHeading label="About" title="A little about me." id="about-title" />
+    <SectionHeading title="About me." id="about-title" />
     <div className="about-grid">
       <div className="surface about-intro">{profile.about.map((paragraph, index) => <p key={paragraph} className={index === 0 ? 'lead' : undefined}>{paragraph}</p>)}</div>
       <article className="surface about-focus"><span className="tile-icon"><ScanLine size={20} /></span><h3>Current focus</h3><Tags items={profile.focus} /></article>
       <article className="surface"><span className="tile-icon"><GraduationCap size={20} /></span><h3>Education</h3><p>{education[0].institution}</p><p className="mono inline-detail">{education[0].dates} · {education[0].result} CGPA</p><Link className="inline-link" to="/#education">Academic timeline <ArrowUpRight size={15} /></Link></article>
       <article className="surface"><span className="tile-icon"><Binary size={20} /></span><h3>Problem solving</h3><p>{profile.solved} data structures and algorithms problems solved.</p><ExternalLink className="inline-link" href={profile.leetcode}>LeetCode profile <ArrowUpRight size={15} /></ExternalLink></article>
-      <article className="surface about-career"><span className="tile-icon"><BrainCircuit size={20} /></span><h3>Career interests</h3><Tags items={profile.careerInterests} /></article>
+      <article className="surface about-learning"><span className="tile-icon"><BookOpen size={20} /></span><h3>Currently Learning</h3><Tags items={currentlyLearning} /></article>
     </div>
   </section>
 }
@@ -76,30 +76,29 @@ const skillIcons = { vision: ScanLine, languages: CodeXml, ml: BrainCircuit, dat
 
 export function Skills() {
   return <section className="page-section shell" id="skills" aria-labelledby="skills-title">
-    <SectionHeading label="Technical toolkit" title="Skills & technologies." id="skills-title" description="From preparing datasets and training models to delivering them through APIs and interfaces." />
+    <SectionHeading title="Technical skills." id="skills-title" />
     <div className="skill-grid">{skills.map(skill => {
-      const Icon = skillIcons[skill.id as keyof typeof skillIcons] ?? CodeXml
-      return <article className={'surface skill-card' + ('featured' in skill && skill.featured ? ' skill-featured' : '')} key={skill.id}>
-        <div className="skill-heading"><span className="tile-icon"><Icon size={20} /></span><h3>{skill.title}</h3></div><p>{skill.description}</p><Tags items={skill.technologies} />
+      const Icon = skillIcons[skill.id]
+      return <article className="surface skill-card" key={skill.id}>
+        <div className="skill-heading"><span className="tile-icon"><Icon size={19} aria-hidden="true" /></span><h3>{skill.title}</h3></div>
+        <Tags items={skill.technologies} />
       </article>
     })}</div>
-    <div className="surface exploring"><div><span className="tile-icon"><Lightbulb size={19} /></span><h3>Currently exploring</h3></div><Tags items={exploring} /></div>
   </section>
 }
 
 export function Experience() {
   const certificate = localAsset(internship.certificate)
   return <section className="page-section shell" id="experience" aria-labelledby="experience-title">
-    <SectionHeading label="Experience" title="Data science in industry." id="experience-title" />
+    <SectionHeading title="Professional experience." id="experience-title" />
     <div className="timeline">
       <div className="timeline-marker"><BriefcaseBusiness size={19} /></div>
       <article className="surface experience-card">
-        <div className="experience-head"><div><p className="category">{internship.type}</p><h3>{internship.title}</h3><p className="experience-company">{internship.company} · {internship.unit}</p></div><div className="experience-date"><strong>{internship.dates}</strong><span>{internship.duration}</span><span>{internship.department} Department</span></div></div>
-        <p className="experience-intro">{internship.description}</p>
-        <div className="experience-detail">
-          <div><h4>Business problem</h4><p>{internship.problem}</p><h4>Technical contribution</h4><p>{internship.contribution}</p></div>
-          <div><h4>Responsibilities</h4><ul className="bullet-list">{internship.responsibilities.map(item => <li key={item}>{item}</li>)}</ul></div>
+        <div className="experience-head">
+          <div><h3>{internship.title}</h3><p className="experience-company">{internship.company} · {internship.unit}</p></div>
+          <div className="experience-date"><strong>{internship.dates}</strong><span>{internship.department} Department</span></div>
         </div>
+        <ul className="bullet-list experience-bullets">{internship.responsibilities.map(item => <li key={item}>{item}</li>)}</ul>
         <Tags items={internship.technologies} />
         {certificate && <a className="inline-link" href={certificate} target="_blank" rel="noopener noreferrer">View internship certificate <ArrowUpRight size={16} /></a>}
       </article>
@@ -109,7 +108,7 @@ export function Experience() {
 
 export function Achievements() {
   return <section className="page-section shell" id="achievements" aria-labelledby="achievements-title">
-    <SectionHeading label="Achievements" title="Milestones along the way." id="achievements-title" />
+    <SectionHeading title="Achievements." id="achievements-title" />
     <div className="achievement-grid">{achievements.map((achievement, index) => {
       const Icon = [Trophy, Award, Lightbulb, Binary][index % 4]
       return <article key={achievement.id} className="surface achievement-card"><span className="tile-icon"><Icon size={19} /></span><p className="achievement-rank">{achievement.rank}</p><h3>{achievement.title}</h3><p className="category">{achievement.context}</p><p>{achievement.description}</p>
@@ -117,7 +116,8 @@ export function Achievements() {
           <CertificateButton title={achievement.title} document={achievement.certificate} />
           {achievement.verificationUrl && <ExternalLink className="inline-link" href={achievement.verificationUrl} aria-label={`Verify ${achievement.title}`}>Verify <ArrowUpRight size={15} /></ExternalLink>}
         </div>}
-        {achievement.url && <ExternalLink className="inline-link" href={achievement.url}>View profile <ArrowUpRight size={15} /></ExternalLink>}
+        {achievement.related && <Link className="inline-link" to={achievement.related.path}>{achievement.related.label} <ArrowUpRight size={15} /></Link>}
+        {achievement.url && <ExternalLink className="inline-link" href={achievement.url}>View LeetCode profile <ArrowUpRight size={15} /></ExternalLink>}
       </article>
     })}</div>
   </section>

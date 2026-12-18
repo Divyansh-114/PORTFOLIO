@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import type { Resolver } from 'react-hook-form'
 import { ArrowUpRight, Check, Copy, Mail, MapPin, Send } from 'lucide-react'
@@ -19,6 +19,7 @@ const validate: Resolver<ContactInput> = async (...args) => {
 }
 
 export default function Contact() {
+  const section = useRef<HTMLElement>(null)
   const [ready, setReady] = useState<boolean | null>(null)
   const [copied, setCopied] = useState('')
   const [result, setResult] = useState<{ type: 'success' | 'error'; text: string }>()
@@ -28,13 +29,23 @@ export default function Contact() {
   })
 
   useEffect(() => {
+    const target = section.current
+    if (!target) return
     const controller = new AbortController()
-    fetch('/api/contact', { signal: controller.signal }).then(async response => {
-      if (!response.ok) return false
-      const data: { enabled?: boolean } = await response.json()
-      return data.enabled === true
-    }).then(setReady).catch(() => { if (!controller.signal.aborted) setReady(false) })
-    return () => controller.abort()
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      void fetch('/api/contact', { signal: controller.signal }).then(async response => {
+        if (!response.ok) return false
+        const data: { enabled?: boolean } = await response.json()
+        return data.enabled === true
+      }).then(setReady).catch(() => { if (!controller.signal.aborted) setReady(false) })
+    }, { rootMargin: '360px' })
+    observer.observe(target)
+    return () => {
+      observer.disconnect()
+      controller.abort()
+    }
   }, [])
 
   async function submit(input: ContactInput) {
@@ -57,7 +68,7 @@ export default function Contact() {
     }
   }
 
-  return <section className="page-section contact-section shell" id="contact" aria-labelledby="contact-title">
+  return <section ref={section} className="page-section contact-section shell" id="contact" aria-labelledby="contact-title">
     <div className="contact-grid">
       <div className="contact-intro">
         <p className="eyebrow"><span />Contact</p>

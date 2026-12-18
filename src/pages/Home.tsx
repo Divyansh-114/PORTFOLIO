@@ -26,13 +26,13 @@ export default function Home() {
   return <>
     <div className="hero-zone"><Hero /><Statistics /></div>
     <About />
-    <Skills />
-    <Experience />
     <section className="page-section shell" id="projects" aria-labelledby="projects-title">
-      <SectionHeading label="Selected work" title="Featured projects." id="projects-title" description="Computer vision, applied AI and systems that put machine learning to work."
+      <SectionHeading label="Selected work" title="Featured projects." id="projects-title"
         action={<Link className="button secondary" to="/projects">All projects <ArrowUpRight size={16} /></Link>} />
-      <div className="featured-grid">{projects.filter(project => project.featured).map(project => <ProjectCard key={project.id} project={project} />)}</div>
+      <div className="featured-grid">{projects.filter(project => project.featured).map((project, index) => <ProjectCard key={project.id} project={project} spotlight={index === 0} />)}</div>
     </section>
+    <Experience />
+    <Skills />
     <Activity />
     <Achievements />
     <CertificationsPreview />

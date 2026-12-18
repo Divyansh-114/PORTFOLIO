@@ -16,7 +16,9 @@ export default function OrbitalVisual() {
   useEffect(() => {
     const node = canvas.current
     const ctx = node?.getContext('2d')
-    if (!node || !ctx) return
+    const orbital = node?.parentElement
+    if (!node || !ctx || !orbital) return
+    let inView = false
 
     function paint() {
       if (!ctx || !node) return
@@ -83,23 +85,28 @@ export default function OrbitalVisual() {
       })
     }
 
-    function resize() {
-      if (!node) return
+    const dimensions = new ResizeObserver(([entry]) => {
       const dpr = Math.min(devicePixelRatio, 1.6)
-      const bounds = node.getBoundingClientRect()
-      node.width = Math.round(Math.max(bounds.width, 1) * dpr)
-      node.height = Math.round(Math.max(bounds.height, 1) * dpr)
-      paint()
-    }
-
-    const dimensions = new ResizeObserver(resize)
-    const theme = new MutationObserver(paint)
+      const width = Math.round(Math.max(entry.contentRect.width, 1) * dpr)
+      const height = Math.round(Math.max(entry.contentRect.height, 1) * dpr)
+      if (node.width === width && node.height === height) return
+      node.width = width
+      node.height = height
+      if (inView) paint()
+    })
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      orbital.toggleAttribute('data-orbit-visible', inView)
+      if (inView) paint()
+    })
+    const theme = new MutationObserver(() => { if (inView) paint() })
     dimensions.observe(node)
+    visibility.observe(orbital)
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    resize()
 
     return () => {
       dimensions.disconnect()
+      visibility.disconnect()
       theme.disconnect()
     }
   }, [])
@@ -116,9 +123,12 @@ export default function OrbitalVisual() {
   }}>
     <div className="orbital-grid" aria-hidden="true" />
     <canvas ref={canvas} aria-hidden="true" />
-    <div className="orbital-signals" aria-hidden="true"><span><i /></span><span><i /></span><span><i /></span></div>
+    <div className="orbital-signals" aria-hidden="true">
+      {[0, 1, 2].map(orbit => <span key={orbit}><span><i /></span></span>)}
+    </div>
     <div className="orbital-corners" aria-hidden="true"><i /><i /><i /><i /></div>
     <div className="orbital-core">
+      <i className="orbital-beam" aria-hidden="true" />
       {photo ? <img src={photo} alt={profile.name} width={180} height={180} /> : <span aria-hidden="true">{profile.monogram}</span>}
     </div>
   </div>

@@ -9,9 +9,14 @@ function RouteEffects() {
   const { pathname, hash, key } = useLocation()
   const navigationType = useNavigationType()
   const previous = useRef('')
+  const firstSeo = useRef(true)
   const positions = useRef(new Map<string, number>())
 
   useEffect(() => {
+    if (firstSeo.current) {
+      firstSeo.current = false
+      if (document.querySelector('title[data-route-seo]')) return
+    }
     document.querySelectorAll('title, [data-route-seo]').forEach(node => node.remove())
     for (const tag of seoTags(pathname)) {
       const node = document.createElement(tag.element)
